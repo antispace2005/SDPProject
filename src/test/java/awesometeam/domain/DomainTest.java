@@ -1,6 +1,6 @@
 package awesometeam.domain;
 
-import awesometeam.strategy.BorrowingStrategy;
+import awesometeam.loanstrategy.BorrowingStrategy;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DomainTest {
     private final Member member = new Member("m1", "Sam", "sam@example.com");
-    private final LibraryItem item = new LibraryItem("b1", "Design Patterns", "Book");
+    private final LibraryItem item = new LibraryItem("b1", "Design Patterns", ItemType.BOOK);
     private final LocalDate borrowDate = LocalDate.of(2026, 12, 10);
     private final LocalDate dueDate = borrowDate.plusDays(14);
 
@@ -22,7 +22,7 @@ class DomainTest {
     void libraryItemStoresCatalogDetails() {
         assertEquals("b1", item.getItemId());
         assertEquals("Design Patterns", item.getTitle());
-        assertEquals("Book", item.getType());
+        assertEquals(ItemType.BOOK, item.getType());
     }
 
     @Test
@@ -97,7 +97,7 @@ class DomainTest {
 
     private record TestStrategy(int maxLoans) implements BorrowingStrategy {
         @Override
-        public boolean canBorrow(int activeLoans, String itemType) {
+        public boolean canBorrow(int activeLoans, ItemType itemType) {
             return activeLoans < maxLoans;
         }
 

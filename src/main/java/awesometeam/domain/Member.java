@@ -1,6 +1,6 @@
 package awesometeam.domain;
 
-import awesometeam.strategy.BorrowingStrategy;
+import awesometeam.loanstrategy.BorrowingStrategy;
 
 import java.util.Objects;
 

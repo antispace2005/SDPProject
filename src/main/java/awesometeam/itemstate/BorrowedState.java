@@ -1,4 +1,4 @@
-package awesometeam.ItemState;
+package awesometeam.itemstate;
 
 import awesometeam.domain.LibraryItem;
 import awesometeam.domain.Member;

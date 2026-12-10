@@ -1,4 +1,6 @@
-package awesometeam.strategy;
+package awesometeam.loanstrategy;
+
+import awesometeam.domain.ItemType;
 
 /** Defines a member's borrowing eligibility, loan limit, and loan duration. */
 public interface BorrowingStrategy {
@@ -9,7 +11,7 @@ public interface BorrowingStrategy {
      * @param itemType the catalog type of the item
      * @return whether the member can borrow the item
      */
-    boolean canBorrow(int activeLoans, String itemType);
+    boolean canBorrow(int activeLoans, ItemType itemType);
 
     /** {@return the maximum number of simultaneous loans} */
     int getMaxLoans();

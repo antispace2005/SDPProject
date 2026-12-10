@@ -1,7 +1,7 @@
 package awesometeam.domain;
 
-import awesometeam.ItemState.AvailableState;
-import awesometeam.ItemState.ItemState;
+import awesometeam.itemstate.AvailableState;
+import awesometeam.itemstate.ItemState;
 
 import java.util.Objects;
 
@@ -9,7 +9,7 @@ import java.util.Objects;
 public class LibraryItem {
     private final String itemId;
     private final String title;
-    private final String type;
+    private final ItemType type;
     private ItemState state = new AvailableState();
 
     /**
@@ -19,7 +19,7 @@ public class LibraryItem {
      * @param title the title displayed in the catalog
      * @param type the item's catalog type
      */
-    public LibraryItem(String itemId, String title, String type) {
+    public LibraryItem(String itemId, String title, ItemType type) {
         this.itemId = Objects.requireNonNull(itemId, "itemId");
         this.title = Objects.requireNonNull(title, "title");
         this.type = Objects.requireNonNull(type, "type");
@@ -36,7 +36,7 @@ public class LibraryItem {
     }
 
     /** {@return the item's catalog type} */
-    public String getType() {
+    public ItemType getType() {
         return type;
     }
 

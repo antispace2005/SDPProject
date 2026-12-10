@@ -1,5 +1,6 @@
-package awesometeam.ItemState;
+package awesometeam.itemstate;
 
+import awesometeam.domain.ItemType;
 import awesometeam.domain.LibraryItem;
 import awesometeam.domain.Member;
 import org.junit.jupiter.api.Test;
@@ -8,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ItemStateTest {
-    private final LibraryItem item = new LibraryItem("book-1", "Design Patterns", "Book");
+    private final LibraryItem item = new LibraryItem("book-1", "Design Patterns", ItemType.BOOK);
     private final Member borrower = new Member("m1", "Borrower", "borrower@example.com");
     private final Member firstWaiting = new Member("m2", "First", "first@example.com");
     private final Member secondWaiting = new Member("m3", "Second", "second@example.com");
