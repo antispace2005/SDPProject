@@ -32,7 +32,28 @@ public enum LibraryEventType {
     BORROW_FAILED_ITEM_NOT_FOUND(true, "Member %s could not borrow item %s because it was not found."),
 
     /** The member identifier could not be found. */
-    BORROW_FAILED_MEMBER_NOT_FOUND(true, "Member %s could not borrow item %s because the member was not found.");
+    BORROW_FAILED_MEMBER_NOT_FOUND(true, "Member %s could not borrow item %s because the member was not found."),
+
+    /** The member has no borrowing strategy assigned. */
+    BORROW_FAILED_NO_STRATEGY(true, "Member %s could not borrow item %s because no borrowing strategy is assigned."),
+
+    /** The item is available for immediate borrowing. */
+    RESERVATION_FAILED_ITEM_AVAILABLE(true, "Member %s could not reserve item %s because it is available to borrow."),
+
+    /** The member is already in the waiting queue. */
+    RESERVATION_FAILED_ALREADY_QUEUED(true, "Member %s already has an active reservation for item %s."),
+
+    /** The loan was already closed. */
+    RETURN_FAILED_LOAN_INACTIVE(true, "Member %s could not return item %s because the loan is inactive."),
+
+    /** The reservation was already closed. */
+    RESERVATION_CANCEL_FAILED_INACTIVE(true, "Member %s could not cancel the reservation for item %s because it is inactive."),
+
+    /** The loan ID did not identify any loan. */
+    RETURN_FAILED_LOAN_NOT_FOUND(true, "Loan %s could not be returned because it was not found."),
+
+    /** The reservation ID did not identify any reservation. */
+    RESERVATION_CANCEL_FAILED_NOT_FOUND(true, "Reservation %s could not be cancelled because it was not found.");
 
     private final boolean failure;
     private final String messageTemplate;
@@ -55,8 +76,22 @@ public enum LibraryEventType {
      * @return the formatted event message
      */
     public String formatMessage(String memberId, String itemId) {
+        if (isUnknownRecordFailure()) {
+            throw new IllegalArgumentException("This event requires a loan or reservation ID.");
+        }
         return messageTemplate.formatted(
                 Objects.requireNonNull(memberId, "memberId"),
                 Objects.requireNonNull(itemId, "itemId"));
+    }
+
+    String formatUnknownRecord(String recordId) {
+        if (!isUnknownRecordFailure()) {
+            throw new IllegalArgumentException("This event requires member and item IDs.");
+        }
+        return messageTemplate.formatted(Objects.requireNonNull(recordId, "recordId"));
+    }
+
+    private boolean isUnknownRecordFailure() {
+        return this == RETURN_FAILED_LOAN_NOT_FOUND || this == RESERVATION_CANCEL_FAILED_NOT_FOUND;
     }
 }

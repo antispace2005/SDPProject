@@ -38,6 +38,25 @@ public final class LibraryEvent {
         this.message = type.formatMessage(memberId, itemId);
     }
 
+    private LibraryEvent(LibraryEventType type, String recordId) {
+        this.type = Objects.requireNonNull(type, "type");
+        this.timestamp = LocalDateTime.now();
+        this.memberId = null;
+        this.itemId = null;
+        this.message = type.formatUnknownRecord(recordId);
+    }
+
+    /**
+     * Creates a failure event when a loan or reservation ID cannot be resolved.
+     *
+     * @param type the unknown loan or reservation event type
+     * @param recordId the requested loan or reservation ID
+     * @return the failure event
+     */
+    public static LibraryEvent forUnknownRecord(LibraryEventType type, String recordId) {
+        return new LibraryEvent(type, recordId);
+    }
+
     /** {@return the kind of circulation event} */
     public LibraryEventType getType() {
         return type;
@@ -48,12 +67,12 @@ public final class LibraryEvent {
         return timestamp;
     }
 
-    /** {@return the identifier of the affected member} */
+    /** {@return the affected member ID, or null for an unknown record} */
     public String getMemberId() {
         return memberId;
     }
 
-    /** {@return the identifier of the affected item} */
+    /** {@return the affected item ID, or null for an unknown record} */
     public String getItemId() {
         return itemId;
     }

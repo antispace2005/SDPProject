@@ -18,8 +18,10 @@ class BorrowingStrategyTest {
         assertEquals(maxLoans, strategy.getMaxLoans());
         assertEquals(loanDays, strategy.getLoanDays());
         assertTrue(strategy.canBorrow(0, ItemType.BOOK));
+        assertTrue(strategy.canBorrow(0, ItemType.MAGAZINE));
         assertTrue(strategy.canBorrow(maxLoans - 1, ItemType.BOOK));
         assertFalse(strategy.canBorrow(maxLoans, ItemType.BOOK));
+        assertFalse(strategy.canBorrow(maxLoans, ItemType.MAGAZINE));
         assertFalse(strategy.canBorrow(maxLoans + 1, ItemType.BOOK));
         assertFalse(strategy.canBorrow(-1, ItemType.BOOK));
         assertFalse(strategy.canBorrow(0, null));
