@@ -82,7 +82,7 @@ public class LibraryItem {
     }
 
     /** {@return the current circulation status} */
-    public String getStatus() {
+    public ItemStatus getStatus() {
         return state.getStatus();
     }
 }

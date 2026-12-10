@@ -1,5 +1,6 @@
 package awesometeam.itemstate;
 
+import awesometeam.domain.ItemStatus;
 import awesometeam.domain.LibraryItem;
 import awesometeam.domain.Member;
 
@@ -41,9 +42,9 @@ public interface ItemState {
     void cancelHold(LibraryItem item, Member nextMember);
 
     /**
-     * Returns the display label for this state.
+     * Returns the circulation status for this state.
      *
      * @return the item's circulation status
      */
-    String getStatus();
+    ItemStatus getStatus();
 }

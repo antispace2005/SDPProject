@@ -1,5 +1,6 @@
 package awesometeam.itemstate;
 
+import awesometeam.domain.ItemStatus;
 import awesometeam.domain.ItemType;
 import awesometeam.domain.LibraryItem;
 import awesometeam.domain.Member;
@@ -16,11 +17,11 @@ class ItemStateTest {
 
     @Test
     void newItemIsAvailableAndCanBeBorrowed() {
-        assertEquals("Available", item.getStatus());
+        assertEquals(ItemStatus.AVAILABLE, item.getStatus());
 
         item.borrow(borrower);
 
-        assertEquals("Borrowed", item.getStatus());
+        assertEquals(ItemStatus.BORROWED, item.getStatus());
     }
 
     @Test
@@ -28,7 +29,7 @@ class ItemStateTest {
         assertThrows(IllegalStateException.class, () -> item.returnItem(null));
         assertThrows(IllegalStateException.class, item::reserve);
         assertThrows(IllegalStateException.class, () -> item.cancelHold(null));
-        assertEquals("Available", item.getStatus());
+        assertEquals(ItemStatus.AVAILABLE, item.getStatus());
     }
 
     @Test
@@ -37,7 +38,7 @@ class ItemStateTest {
 
         assertThrows(IllegalStateException.class, () -> item.borrow(firstWaiting));
         assertThrows(IllegalStateException.class, () -> item.cancelHold(firstWaiting));
-        assertEquals("Borrowed", item.getStatus());
+        assertEquals(ItemStatus.BORROWED, item.getStatus());
     }
 
     @Test
@@ -45,7 +46,7 @@ class ItemStateTest {
         item.borrow(borrower);
         item.reserve();
 
-        assertEquals("Borrowed", item.getStatus());
+        assertEquals(ItemStatus.BORROWED, item.getStatus());
     }
 
     @Test
@@ -53,7 +54,7 @@ class ItemStateTest {
         item.borrow(borrower);
         item.returnItem(null);
 
-        assertEquals("Available", item.getStatus());
+        assertEquals(ItemStatus.AVAILABLE, item.getStatus());
     }
 
     @Test
@@ -61,14 +62,14 @@ class ItemStateTest {
         item.borrow(borrower);
         item.returnItem(firstWaiting);
 
-        assertEquals("Reserved", item.getStatus());
+        assertEquals(ItemStatus.RESERVED, item.getStatus());
         assertThrows(IllegalStateException.class, () -> item.borrow(secondWaiting));
         assertThrows(IllegalStateException.class, () -> item.returnItem(null));
 
         Member sameMember = new Member("m2", "First", "first@example.com");
         item.borrow(sameMember);
 
-        assertEquals("Borrowed", item.getStatus());
+        assertEquals(ItemStatus.BORROWED, item.getStatus());
     }
 
     @Test
@@ -77,10 +78,10 @@ class ItemStateTest {
         item.returnItem(firstWaiting);
         item.reserve();
 
-        assertEquals("Reserved", item.getStatus());
+        assertEquals(ItemStatus.RESERVED, item.getStatus());
         assertThrows(IllegalStateException.class, () -> item.borrow(secondWaiting));
         item.borrow(firstWaiting);
-        assertEquals("Borrowed", item.getStatus());
+        assertEquals(ItemStatus.BORROWED, item.getStatus());
     }
 
     @Test
@@ -89,10 +90,10 @@ class ItemStateTest {
         item.returnItem(firstWaiting);
         item.cancelHold(secondWaiting);
 
-        assertEquals("Reserved", item.getStatus());
+        assertEquals(ItemStatus.RESERVED, item.getStatus());
         assertThrows(IllegalStateException.class, () -> item.borrow(firstWaiting));
         item.borrow(secondWaiting);
-        assertEquals("Borrowed", item.getStatus());
+        assertEquals(ItemStatus.BORROWED, item.getStatus());
     }
 
     @Test
@@ -101,6 +102,6 @@ class ItemStateTest {
         item.returnItem(firstWaiting);
         item.cancelHold(null);
 
-        assertEquals("Available", item.getStatus());
+        assertEquals(ItemStatus.AVAILABLE, item.getStatus());
     }
 }

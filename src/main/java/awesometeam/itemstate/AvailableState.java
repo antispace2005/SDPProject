@@ -1,5 +1,6 @@
 package awesometeam.itemstate;
 
+import awesometeam.domain.ItemStatus;
 import awesometeam.domain.LibraryItem;
 import awesometeam.domain.Member;
 
@@ -35,7 +36,7 @@ public class AvailableState implements ItemState {
 
     /** {@inheritDoc} */
     @Override
-    public String getStatus() {
-        return "Available";
+    public ItemStatus getStatus() {
+        return ItemStatus.AVAILABLE;
     }
 }
