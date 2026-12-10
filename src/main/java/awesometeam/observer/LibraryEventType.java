@@ -84,6 +84,7 @@ public enum LibraryEventType {
                 Objects.requireNonNull(itemId, "itemId"));
     }
 
+    /** Formats a failure referencing only an unresolved loan or reservation ID. */
     String formatUnknownRecord(String recordId) {
         if (!isUnknownRecordFailure()) {
             throw new IllegalArgumentException("This event requires member and item IDs.");
@@ -91,6 +92,7 @@ public enum LibraryEventType {
         return messageTemplate.formatted(Objects.requireNonNull(recordId, "recordId"));
     }
 
+    /** Identifies failures that cannot be associated with a member and item. */
     private boolean isUnknownRecordFailure() {
         return this == RETURN_FAILED_LOAN_NOT_FOUND || this == RESERVATION_CANCEL_FAILED_NOT_FOUND;
     }

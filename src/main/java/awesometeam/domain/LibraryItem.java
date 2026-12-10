@@ -81,6 +81,11 @@ public class LibraryItem {
         this.state = Objects.requireNonNull(state, "state");
     }
 
+    /** {@return the current state, which can be restored if a circulation operation fails} */
+    public ItemState getState() {
+        return state;
+    }
+
     /** {@return the current circulation status} */
     public ItemStatus getStatus() {
         return state.getStatus();
