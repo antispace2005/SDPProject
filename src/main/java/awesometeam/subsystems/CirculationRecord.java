@@ -1,9 +1,9 @@
 package awesometeam.subsystems;
 
+import awesometeam.domain.LibraryEvent;
+import awesometeam.domain.LibraryEventType;
 import awesometeam.domain.Loan;
 import awesometeam.domain.Reservation;
-import awesometeam.observer.LibraryEvent;
-import awesometeam.observer.LibraryEventType;
 
 import java.time.LocalDate;
 import java.util.Objects;

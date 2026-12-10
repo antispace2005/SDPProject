@@ -1,5 +1,7 @@
 package awesometeam.subsystems;
 
+import awesometeam.domain.LibraryEvent;
+import awesometeam.domain.LibraryEventType;
 import awesometeam.domain.ItemType;
 import awesometeam.domain.LibraryItem;
 import awesometeam.domain.Member;
@@ -8,9 +10,7 @@ import awesometeam.loanstrategy.PremiumStrategy;
 import awesometeam.loanstrategy.RegularStrategy;
 import awesometeam.loanstrategy.TeachingAssistantStrategy;
 import awesometeam.observer.ActivityLog;
-import awesometeam.observer.LibraryEvent;
 import awesometeam.observer.LibraryEventPublisher;
-import awesometeam.observer.LibraryEventType;
 import awesometeam.observer.MemberNotification;
 
 import java.io.BufferedWriter;

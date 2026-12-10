@@ -1,4 +1,4 @@
-package awesometeam.observer;
+package awesometeam.domain;
 
 import java.time.LocalDateTime;
 import java.util.Objects;

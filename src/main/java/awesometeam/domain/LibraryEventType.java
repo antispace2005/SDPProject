@@ -1,4 +1,4 @@
-package awesometeam.observer;
+package awesometeam.domain;
 
 import java.util.Objects;
 
@@ -84,7 +84,13 @@ public enum LibraryEventType {
                 Objects.requireNonNull(itemId, "itemId"));
     }
 
-    /** Formats a failure referencing only an unresolved loan or reservation ID. */
+    /**
+     * Formats a failure referencing only an unresolved loan or reservation ID.
+     *
+     * @param recordId the requested loan or reservation ID
+     * @return the formatted failure message
+     * @throws IllegalArgumentException if the event type requires a member and item ID
+     */
     String formatUnknownRecord(String recordId) {
         if (!isUnknownRecordFailure()) {
             throw new IllegalArgumentException("This event requires member and item IDs.");

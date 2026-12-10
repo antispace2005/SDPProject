@@ -1,5 +1,7 @@
 package awesometeam.subsystems;
 
+import awesometeam.domain.LibraryEvent;
+import awesometeam.domain.LibraryEventType;
 import awesometeam.domain.ItemStatus;
 import awesometeam.domain.LibraryItem;
 import awesometeam.domain.Loan;
@@ -7,9 +9,7 @@ import awesometeam.domain.Member;
 import awesometeam.domain.Reservation;
 import awesometeam.itemstate.ItemState;
 import awesometeam.loanstrategy.BorrowingStrategy;
-import awesometeam.observer.LibraryEvent;
 import awesometeam.observer.LibraryEventPublisher;
-import awesometeam.observer.LibraryEventType;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -18,7 +18,7 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-import static awesometeam.observer.LibraryEventType.*;
+import static awesometeam.domain.LibraryEventType.*;
 
 /** Coordinates loans, reservations, item state transitions, and circulation events. */
 public class CirculationService {

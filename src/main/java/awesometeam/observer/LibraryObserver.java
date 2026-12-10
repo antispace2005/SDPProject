@@ -1,5 +1,7 @@
 package awesometeam.observer;
 
+import awesometeam.domain.LibraryEvent;
+
 /** Receives circulation events from the library event publisher. */
 @FunctionalInterface
 public interface LibraryObserver {

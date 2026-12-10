@@ -1,5 +1,7 @@
 package awesometeam.subsystems;
 
+import awesometeam.domain.LibraryEvent;
+import awesometeam.domain.LibraryEventType;
 import awesometeam.domain.ItemStatus;
 import awesometeam.domain.ItemType;
 import awesometeam.domain.LibraryItem;
@@ -8,16 +10,14 @@ import awesometeam.domain.Member;
 import awesometeam.domain.Reservation;
 import awesometeam.loanstrategy.RegularStrategy;
 import awesometeam.observer.ActivityLog;
-import awesometeam.observer.LibraryEvent;
 import awesometeam.observer.LibraryEventPublisher;
-import awesometeam.observer.LibraryEventType;
 import awesometeam.observer.MemberNotification;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static awesometeam.observer.LibraryEventType.*;
+import static awesometeam.domain.LibraryEventType.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CirculationServiceTest {
