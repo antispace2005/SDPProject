@@ -6,10 +6,11 @@ import awesometeam.command.Command;
 import awesometeam.command.ReserveItemCommand;
 import awesometeam.command.ReturnItemCommand;
 import awesometeam.domain.ItemType;
+import awesometeam.domain.LibraryItem;
+import awesometeam.domain.Member;
 import awesometeam.facade.LibraryFacade;
-import awesometeam.facade.LibraryFacade.LibraryItem;
-import awesometeam.facade.LibraryFacade.Member;
 
+import java.io.IOException;
 import java.util.Locale;
 
 public class LibraryController {
@@ -24,7 +25,6 @@ public class LibraryController {
     }
 
     public void start() {
-        loadSampleData();
         boolean running = true;
         while (running) {
             view.showMenu();
@@ -49,17 +49,25 @@ public class LibraryController {
                         view.showMessage("Invalid item type. Choose Book or Magazine.");
                         break;
                     }
-                    LibraryItem item = facade.addItem(id, title, type);
-                    view.showMessage("Added: " + item);
+                    try {
+                        LibraryItem item = facade.addItem(id, title, type);
+                        view.showMessage("Added: " + LibraryView.describeItem(item));
+                    } catch (IOException | IllegalArgumentException e) {
+                        view.showMessage("Unable to add item. " + e.getMessage());
+                    }
                     break;
                 }
                 case "4": {
                     String id = view.readLine("Member ID: ");
                     String name = view.readLine("Name: ");
                     String email = view.readLine("Email: ");
-                    String type = view.readLine("Type (Student/Faculty/Guest): ");
-                    Member m = facade.registerMember(id, name, email, type);
-                    view.showMessage("Registered: " + m);
+                    String type = view.readLine("Strategy (Regular/Premium/Teaching_Assistant): ");
+                    try {
+                        Member member = facade.registerMember(id, name, email, type);
+                        view.showMessage("Registered: " + LibraryView.describeMember(member));
+                    } catch (IOException | IllegalArgumentException e) {
+                        view.showMessage("Unable to register member. " + e.getMessage());
+                    }
                     break;
                 }
                 case "5":
@@ -107,14 +115,6 @@ public class LibraryController {
         } catch (UnsupportedOperationException e) {
             view.showMessage(e.getMessage());
         }
-    }
-
-    private void loadSampleData() {
-        facade.addItem("I1", "Clean Code", ItemType.BOOK);
-        facade.addItem("I2", "Design Patterns", ItemType.BOOK);
-        facade.addItem("I3", "Discrete Mathematics", ItemType.BOOK);
-        facade.registerMember("M1", "Abdalrahman", "abdalrahman@example.com", "Student");
-        facade.registerMember("M2", "Sara", "sara@example.com", "Faculty");
     }
 
     static class CommandInvoker {

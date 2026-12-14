@@ -1,9 +1,9 @@
 package awesometeam.mvc;
 
-import awesometeam.facade.LibraryFacade.LibraryItem;
-import awesometeam.facade.LibraryFacade.Member;
-import awesometeam.facade.LibraryFacade.Loan;
-import awesometeam.facade.LibraryFacade.Reservation;
+import awesometeam.domain.LibraryItem;
+import awesometeam.domain.Member;
+import awesometeam.domain.Loan;
+import awesometeam.domain.Reservation;
 
 import java.util.List;
 import java.util.Scanner;
@@ -42,7 +42,7 @@ public class LibraryView {
             return;
         }
         for (LibraryItem item : items) {
-            System.out.println(item);
+            System.out.println(describeItem(item));
         }
     }
 
@@ -53,7 +53,7 @@ public class LibraryView {
             return;
         }
         for (Member member : members) {
-            System.out.println(member);
+            System.out.println(describeMember(member));
         }
     }
 
@@ -64,7 +64,8 @@ public class LibraryView {
             return;
         }
         for (Loan loan : loans) {
-            System.out.println(loan);
+            System.out.printf("[%s] Member %s, item %s, due %s%n", loan.getLoanId(),
+                    loan.getMember().getMemberId(), loan.getItem().getItemId(), loan.getDueDate());
         }
     }
 
@@ -75,7 +76,8 @@ public class LibraryView {
             return;
         }
         for (Reservation r : reservations) {
-            System.out.println(r);
+            System.out.printf("[%s] Member %s, item %s%n", r.getReservationId(),
+                    r.getMember().getMemberId(), r.getItem().getItemId());
         }
     }
 
@@ -99,6 +101,14 @@ public class LibraryView {
         for (String log : logs) {
             System.out.println(log);
         }
+    }
+
+    static String describeItem(LibraryItem item) {
+        return "[%s] %s (%s) - %s".formatted(item.getItemId(), item.getTitle(), item.getType(), item.getStatus());
+    }
+
+    static String describeMember(Member member) {
+        return "[%s] %s <%s>".formatted(member.getMemberId(), member.getName(), member.getEmail());
     }
 
     public void showMessage(String msg) {
