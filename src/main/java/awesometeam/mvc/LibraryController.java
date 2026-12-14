@@ -1,11 +1,14 @@
 package awesometeam.mvc;
 
+import awesometeam.command.BorrowItemCommand;
+import awesometeam.command.CancelReservationCommand;
+import awesometeam.command.Command;
+import awesometeam.command.ReserveItemCommand;
+import awesometeam.command.ReturnItemCommand;
 import awesometeam.domain.ItemType;
 import awesometeam.facade.LibraryFacade;
 import awesometeam.facade.LibraryFacade.LibraryItem;
 import awesometeam.facade.LibraryFacade.Member;
-import awesometeam.facade.LibraryFacade.Loan;
-import awesometeam.facade.LibraryFacade.Reservation;
 
 import java.util.Locale;
 
@@ -62,32 +65,18 @@ public class LibraryController {
                 case "5":
                     view.showMembers(facade.getAllMembers());
                     break;
-                case "6": {
-                    String memberId = view.readLine("Member ID: ");
-                    String itemId = view.readLine("Item ID: ");
-                    Loan loan = facade.borrowItem(memberId, itemId);
-                    view.showMessage(loan != null ? "Borrowed successfully: " + loan : "Unable to borrow item.");
+                case "6":
+                    runCommand(new BorrowItemCommand());
                     break;
-                }
-                case "7": {
-                    String loanId = view.readLine("Loan ID: ");
-                    facade.returnItem(loanId);
-                    view.showMessage("Return operation processed for " + loanId);
+                case "7":
+                    runCommand(new ReturnItemCommand());
                     break;
-                }
-                case "8": {
-                    String memberId = view.readLine("Member ID: ");
-                    String itemId = view.readLine("Item ID: ");
-                    Reservation res = facade.reserveItem(memberId, itemId);
-                    view.showMessage(res != null ? "Reserved successfully: " + res : "Unable to reserve item.");
+                case "8":
+                    runCommand(new ReserveItemCommand());
                     break;
-                }
-                case "9": {
-                    String resId = view.readLine("Reservation ID: ");
-                    facade.cancelReservation(resId);
-                    view.showMessage("Cancel reservation processed for " + resId);
+                case "9":
+                    runCommand(new CancelReservationCommand());
                     break;
-                }
                 case "10":
                     view.showLoans(facade.getActiveLoans());
                     break;
@@ -112,16 +101,20 @@ public class LibraryController {
         }
     }
 
+    private void runCommand(Command command) {
+        try {
+            view.showMessage(invoker.run(command));
+        } catch (UnsupportedOperationException e) {
+            view.showMessage(e.getMessage());
+        }
+    }
+
     private void loadSampleData() {
         facade.addItem("I1", "Clean Code", ItemType.BOOK);
         facade.addItem("I2", "Design Patterns", ItemType.BOOK);
         facade.addItem("I3", "Discrete Mathematics", ItemType.BOOK);
         facade.registerMember("M1", "Abdalrahman", "abdalrahman@example.com", "Student");
         facade.registerMember("M2", "Sara", "sara@example.com", "Faculty");
-    }
-
-    interface Command {
-        String execute();
     }
 
     static class CommandInvoker {
