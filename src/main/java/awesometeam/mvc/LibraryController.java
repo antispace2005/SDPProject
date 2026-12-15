@@ -3,6 +3,7 @@ package awesometeam.mvc;
 import awesometeam.command.BorrowItemCommand;
 import awesometeam.command.CancelReservationCommand;
 import awesometeam.command.Command;
+import awesometeam.command.CommandInvoker;
 import awesometeam.command.ReserveItemCommand;
 import awesometeam.command.ReturnItemCommand;
 import awesometeam.domain.ItemType;
@@ -11,6 +12,7 @@ import awesometeam.domain.Member;
 import awesometeam.facade.LibraryFacade;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.Locale;
 
 public class LibraryController {
@@ -73,18 +75,28 @@ public class LibraryController {
                 case "5":
                     view.showMembers(facade.getAllMembers());
                     break;
-                case "6":
-                    runCommand(new BorrowItemCommand());
+                case "6": {
+                    String memberId = view.readLine("Member ID: ");
+                    String itemId = view.readLine("Item ID: ");
+                    runCommand(new BorrowItemCommand(facade, memberId, itemId));
                     break;
-                case "7":
-                    runCommand(new ReturnItemCommand());
+                }
+                case "7": {
+                    String loanId = view.readLine("Loan ID: ");
+                    runCommand(new ReturnItemCommand(facade, loanId));
                     break;
-                case "8":
-                    runCommand(new ReserveItemCommand());
+                }
+                case "8": {
+                    String memberId = view.readLine("Member ID: ");
+                    String itemId = view.readLine("Item ID: ");
+                    runCommand(new ReserveItemCommand(facade, memberId, itemId));
                     break;
-                case "9":
-                    runCommand(new CancelReservationCommand());
+                }
+                case "9": {
+                    String reservationId = view.readLine("Reservation ID: ");
+                    runCommand(new CancelReservationCommand(facade, reservationId));
                     break;
+                }
                 case "10":
                     view.showLoans(facade.getActiveLoans());
                     break;
@@ -112,17 +124,8 @@ public class LibraryController {
     private void runCommand(Command command) {
         try {
             view.showMessage(invoker.run(command));
-        } catch (UnsupportedOperationException e) {
-            view.showMessage(e.getMessage());
-        }
-    }
-
-    static class CommandInvoker {
-        public String run(Command command) {
-            if (command == null) {
-                return "No command provided.";
-            }
-            return command.execute();
+        } catch (UncheckedIOException e) {
+            view.showMessage("Unable to save circulation changes. " + e.getMessage());
         }
     }
 }

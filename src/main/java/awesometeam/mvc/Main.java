@@ -1,7 +1,7 @@
 package awesometeam.mvc;
 
+import awesometeam.command.CommandInvoker;
 import awesometeam.facade.LibraryFacade;
-import awesometeam.mvc.LibraryController.CommandInvoker;
 import awesometeam.subsystems.LibraryDataStore;
 
 import java.io.IOException;
