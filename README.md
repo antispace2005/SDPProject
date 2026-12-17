@@ -35,30 +35,25 @@ The data directory contains `items.csv`, `members.csv`, and `events.csv`. A new 
 
 ## Demo sequence
 
-From the repository root, start the app with a fresh directory. Reuse the same path for the restart in step 13.
+From the repository root, start the app with a fresh directory. Reuse the same path for the restart in step 8.
 
 ```sh
 demo_dir="$(mktemp -d)"
 java -cp target/classes awesometeam.mvc.Main "$demo_dir"
 ```
 
-Enter each value on a separate line, in the order listed. The system generates loan and reservation IDs. Use the IDs shown in your run wherever a step references them.
+Enter each menu option and each input on a separate line. Keep the loan ID printed for the first borrow.
 
 | Step | Menu option and inputs | What to show |
 | --- | --- | --- |
-| 1 | **3** four times with `B1`, `Clean Code`, `Book`<br>`B2`, `Design Patterns`, `Book`<br>`B3`, `Algorithms`, `Book`<br>`M1`, `Computing Monthly`, `Magazine` | Each item starts as `AVAILABLE`. The controller reads input through the view and uses the facade to add items. |
-| 2 | **4** with `U1`, `Alex Reader`, `alex@example.com`, `Regular`. Then **4** with `U2`, `Sam Reader`, `sam@example.com`, `Premium`. | The members have different borrowing strategies. |
-| 3 | **2**, `magazine` | The catalog search finds `M1` by item type. |
-| 4 | **6** with `U1` and `B1`, then repeat for `B2` and `B3`. Save the loan ID printed for `B1`. | The command invoker runs the borrow commands. Regular loans are due 14 days after borrowing. |
-| 5 | **6**, `U1`, `M1` | The regular member is refused because they already have three active loans. |
-| 6 | **6**, `U2`, `M1` | The premium member borrows the magazine with a 21-day loan period. |
-| 7 | **8**, `U2`, `B1`. Save the reservation ID. | The reservation command adds `U2` to the queue for the borrowed book. |
-| 8 | **7**, then the `B1` loan ID from step 4. Select **1**. | Returning the book changes its status from `BORROWED` to `RESERVED` for the waiting member. |
-| 9 | **12**, `U2` | The notification observer shows that `B1` is ready for pickup. |
-| 10 | **9**, then the reservation ID from step 7. Select **1**. | Cancelling the reservation releases the hold and makes `B1` `AVAILABLE`. |
-| 11 | **13** | The activity log shows successful operations and the rejected borrow attempt from step 5. The rejection goes to the activity log only. |
-| 12 | **0** | Exit the application. |
-| 13 | Run `java -cp target/classes awesometeam.mvc.Main "$demo_dir"` again. Select **1**, **10**, **11**, **12** with `U2`, then **13**. | Event replay restores the three active loans, the available `B1`, the empty reservation list, and the previous notifications and log entries. Select **0** to exit. |
+| 1 | **3** with `B1`, `Clean Code`, `Book`. Then **3** with `M1`, `Computing Monthly`, `Magazine`. | Add a book and a magazine. |
+| 2 | **4** with `U1`, `Alex Reader`, `alex@example.com`, `Regular`. Then **4** with `U2`, `Sam Reader`, `sam@example.com`, `Premium`. Select **1** and **5**. | Show the two items and two members. |
+| 3 | **6**, `U1`, `B1`. Save the loan ID and note the due date. Select **10**. | The regular policy gives U1 14 days to return B1. Show the active loan. |
+| 4 | **6**, `U2`, `B1`. Then **8**, `U2`, `B1`. | The borrow fails because B1 is already borrowed. The reservation queues U2 for the unavailable book. |
+| 5 | **7**, then U1’s saved loan ID. Select **1**, **10**, and **12** with `U2`. | B1 becomes `RESERVED`, the original loan closes, and U2 receives the pickup notification. |
+| 6 | **6**, `U2`, `B1`. Select **1**, **10**, and **11**. | U2 borrows the same book for 21 days under the premium policy. Compare the two loan periods. B1 is `BORROWED`, U2’s loan is active, and the reservation is fulfilled. |
+| 7 | **12**, `U2`. Then **13**. | Show U2’s reservation, pickup, and borrow notifications. The activity log shows the rejected borrow and the successful operations. |
+| 8 | Select **0**. Run the same startup command with the same data directory. Select **1**, **10**, and **12** with `U2`, then **0** to exit. | Replay restores the catalog status, U2’s active premium loan, and the notifications. |
 
 ## Design patterns
 
