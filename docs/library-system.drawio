@@ -1,4 +1,4 @@
-<mxfile host="Electron" pages="6">
+<mxfile host="Electron" pages="7">
   <diagram name="System overview" id="page-1">
     <mxGraphModel grid="1" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
@@ -142,10 +142,11 @@
         <mxCell id="BorrowingStrategy.name" parent="BorrowingStrategy" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DEEAF0;movable=0;" value="«interface»  BorrowingStrategy" vertex="1">
           <mxGeometry height="39" width="221" as="geometry" />
         </mxCell>
-        <mxCell id="edge0" edge="1" parent="1" source="Main" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LibraryDataStore" value="loads saved library">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="edge0" edge="1" parent="1" source="Main" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LibraryDataStore" value="creates with data directory">
+          <mxGeometry relative="1" x="0.2036" y="10" as="geometry">
+            <mxPoint as="offset" />
             <Array as="points">
-              <mxPoint x="783.59" y="210.86" />
+              <mxPoint x="940" y="120" />
               <mxPoint x="961" y="234" />
               <mxPoint x="998.18" y="378.47" />
             </Array>
@@ -167,7 +168,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge8" edge="1" parent="1" source="LibraryDataStore" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="CirculationService" value="creates and replays">
+        <mxCell id="edge8" edge="1" parent="1" source="LibraryDataStore" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="CirculationService" value="replays saved events">
           <mxGeometry relative="1" x="-0.8169" y="-10" as="geometry">
             <mxPoint as="offset" />
             <Array as="points">
@@ -223,7 +224,7 @@
         <mxCell id="edge2" edge="1" parent="1" source="CommandInvoker" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="Command" value="executes">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge5" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryCatalog" value="searches">
+        <mxCell id="edge5" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryCatalog" value="searches via LoadedLibrary">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="760.07" y="361.84" />
@@ -232,7 +233,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge6" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="MemberRegistry" value="looks up members">
+        <mxCell id="edge6" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="MemberRegistry" value="looks up members via LoadedLibrary">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="809" y="372.18" />
@@ -240,7 +241,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge7" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="CirculationService" value="delegates circulation">
+        <mxCell id="edge7" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="CirculationService" value="delegates circulation via LoadedLibrary">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="734.95" y="358.77" />
@@ -270,6 +271,17 @@
             </Array>
           </mxGeometry>
         </mxCell>
+        <mxCell id="main-creates-facade" edge="1" parent="1" source="Main" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="LibraryFacade" value="creates facade with data store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="facade-loads-data-store" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="LibraryDataStore" value="calls load() to replay events">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="328" />
+              <mxPoint x="1120" y="542" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
@@ -281,7 +293,7 @@
         <mxCell id="title" parent="1" style="text;align=left;fontSize=29;fontStyle=1;fontColor=#19354A;" value="UI, commands and facade" vertex="1">
           <mxGeometry height="42" width="1050" x="24" y="12" as="geometry" />
         </mxCell>
-        <mxCell id="subtitle" parent="1" style="text;align=left;fontSize=15;fontColor=#41596B;" value="Application design   •   Main currently loads the data store. Controller, view, command and facade classes describe the intended UI." vertex="1">
+        <mxCell id="subtitle" parent="1" style="text;align=left;fontSize=15;fontColor=#41596B;" value="Application startup and menu dispatch. The facade loads and replays the saved library before the controller starts." vertex="1">
           <mxGeometry height="27" width="1250" x="25" y="58" as="geometry" />
         </mxCell>
         <mxCell id="p0" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#DAE8F6;swimlaneFillColor=#FFFFFF;" value="MVC (UI &amp; Control)" vertex="1">
@@ -326,7 +338,7 @@
         <mxCell id="LibraryView.methodsLine" parent="LibraryView" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="499.8" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryView.methods" parent="LibraryView" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+showMenu() : void&lt;br&gt;+showItems(items : List&amp;lt;LibraryItem&amp;gt;) : void&lt;br&gt;+showMembers(members : List&amp;lt;Member&amp;gt;) : void&lt;br&gt;+showLoans(loans : List&amp;lt;Loan&amp;gt;) : void&lt;br&gt;+showReservations(reservations : List&amp;lt;Reservation&amp;gt;) : void&lt;br&gt;+showNotifications(messages : List&amp;lt;String&amp;gt;) : void&lt;br&gt;+showLog(logs : List&amp;lt;String&amp;gt;) : void&lt;br&gt;+showMessage(msg : String) : void" vertex="1">
+        <mxCell id="LibraryView.methods" parent="LibraryView" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+showMenu() : void&lt;br&gt;+readLine(prompt : String) : String&lt;br&gt;+showItems(items : List&amp;lt;LibraryItem&amp;gt;) : void&lt;br&gt;+showMembers(members : List&amp;lt;Member&amp;gt;) : void&lt;br&gt;+showLoans(loans : List&amp;lt;Loan&amp;gt;) : void&lt;br&gt;+showReservations(reservations : List&amp;lt;Reservation&amp;gt;) : void&lt;br&gt;+showNotifications(messages : List&amp;lt;String&amp;gt;) : void&lt;br&gt;+showLogiLogs(logs : List&amp;lt;String&amp;gt;) : void&lt;br&gt;+showMessage(msg : String) : void" vertex="1">
           <mxGeometry height="170" width="489.8" x="5" y="41" as="geometry" />
         </mxCell>
         <mxCell id="p1" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#D6EBE7;swimlaneFillColor=#FFFFFF;" value="Subsystems &amp; Data (subsystems)" vertex="1">
@@ -378,7 +390,7 @@
           <mxGeometry height="30" width="173.9" x="5" y="41" as="geometry" />
         </mxCell>
         <mxCell id="BorrowItemCommand" parent="p2" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="144" width="216.3" x="1161.85" y="52" as="geometry" />
+          <mxGeometry height="183" width="216.3" x="1161.85" y="52" as="geometry" />
         </mxCell>
         <mxCell id="BorrowItemCommand.name" parent="BorrowItemCommand" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DCE8F8;movable=0;" value="BorrowItemCommand" vertex="1">
           <mxGeometry height="39" width="216.3" as="geometry" />
@@ -392,11 +404,11 @@
         <mxCell id="BorrowItemCommand.methodsLine" parent="BorrowItemCommand" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="216.3" y="112" as="geometry" />
         </mxCell>
-        <mxCell id="BorrowItemCommand.methods" parent="BorrowItemCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+execute() : String" vertex="1">
-          <mxGeometry height="30" width="206.3" x="5" y="113" as="geometry" />
+        <mxCell id="BorrowItemCommand.methods" parent="BorrowItemCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+BorrowItemCommand(&lt;br&gt;facade : LibraryFacade,&lt;br&gt;memberId : String, itemId : String)&lt;br&gt;+execute() : String" vertex="1">
+          <mxGeometry height="69" width="206.3" x="5" y="113" as="geometry" />
         </mxCell>
         <mxCell id="ReturnItemCommand" parent="p2" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="124" width="216.3" x="643.85" y="62" as="geometry" />
+          <mxGeometry height="163" width="216.3" x="643.85" y="62" as="geometry" />
         </mxCell>
         <mxCell id="ReturnItemCommand.name" parent="ReturnItemCommand" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DCE8F8;movable=0;" value="ReturnItemCommand" vertex="1">
           <mxGeometry height="39" width="216.3" as="geometry" />
@@ -410,11 +422,11 @@
         <mxCell id="ReturnItemCommand.methodsLine" parent="ReturnItemCommand" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="216.3" y="92" as="geometry" />
         </mxCell>
-        <mxCell id="ReturnItemCommand.methods" parent="ReturnItemCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+execute() : String" vertex="1">
-          <mxGeometry height="30" width="206.3" x="5" y="93" as="geometry" />
+        <mxCell id="ReturnItemCommand.methods" parent="ReturnItemCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+ReturnItemCommand(&lt;br&gt;facade : LibraryFacade,&lt;br&gt;loanId : String)&lt;br&gt;+execute() : String" vertex="1">
+          <mxGeometry height="69" width="206.3" x="5" y="93" as="geometry" />
         </mxCell>
         <mxCell id="ReserveItemCommand" parent="p2" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="144" width="216.3" x="902.85" y="52" as="geometry" />
+          <mxGeometry height="183" width="216.3" x="902.85" y="52" as="geometry" />
         </mxCell>
         <mxCell id="ReserveItemCommand.name" parent="ReserveItemCommand" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DCE8F8;movable=0;" value="ReserveItemCommand" vertex="1">
           <mxGeometry height="39" width="216.3" as="geometry" />
@@ -428,11 +440,11 @@
         <mxCell id="ReserveItemCommand.methodsLine" parent="ReserveItemCommand" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="216.3" y="112" as="geometry" />
         </mxCell>
-        <mxCell id="ReserveItemCommand.methods" parent="ReserveItemCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+execute() : String" vertex="1">
-          <mxGeometry height="30" width="206.3" x="5" y="113" as="geometry" />
+        <mxCell id="ReserveItemCommand.methods" parent="ReserveItemCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+ReserveItemCommand(&lt;br&gt;facade : LibraryFacade,&lt;br&gt;memberId : String, itemId : String)&lt;br&gt;+execute() : String" vertex="1">
+          <mxGeometry height="69" width="206.3" x="5" y="113" as="geometry" />
         </mxCell>
         <mxCell id="CancelReservationCommand" parent="p2" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="124" width="248" x="353" y="62" as="geometry" />
+          <mxGeometry height="163" width="248" x="353" y="62" as="geometry" />
         </mxCell>
         <mxCell id="CancelReservationCommand.name" parent="CancelReservationCommand" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DCE8F8;movable=0;" value="CancelReservationCommand" vertex="1">
           <mxGeometry height="39" width="248" as="geometry" />
@@ -446,8 +458,8 @@
         <mxCell id="CancelReservationCommand.methodsLine" parent="CancelReservationCommand" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="248" y="92" as="geometry" />
         </mxCell>
-        <mxCell id="CancelReservationCommand.methods" parent="CancelReservationCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+execute() : String" vertex="1">
-          <mxGeometry height="30" width="238" x="5" y="93" as="geometry" />
+        <mxCell id="CancelReservationCommand.methods" parent="CancelReservationCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+CancelReservationCommand(&lt;br&gt;facade : LibraryFacade,&lt;br&gt;reservationId : String)&lt;br&gt;+execute() : String" vertex="1">
+          <mxGeometry height="69" width="238" x="5" y="93" as="geometry" />
         </mxCell>
         <mxCell id="p3" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#E6DFF5;swimlaneFillColor=#FFFFFF;" value="Facade Pattern" vertex="1">
           <mxGeometry height="498" width="478" x="2866" y="652" as="geometry" />
@@ -461,17 +473,18 @@
         <mxCell id="LibraryFacade.fieldsLine" parent="LibraryFacade" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="435" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryFacade.fields" parent="LibraryFacade" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="-catalog : LibraryCatalog&lt;br&gt;-memberRegistry : MemberRegistry&lt;br&gt;-circulationService : CirculationService&lt;br&gt;-notifications : MemberNotification&lt;br&gt;-activityLog : ActivityLog" vertex="1">
+        <mxCell id="LibraryFacade.fields" parent="LibraryFacade" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="-dataStore : LibraryDataStore&lt;br&gt;-library : LibraryDataStore.LoadedLibrary" vertex="1">
           <mxGeometry height="110" width="425" x="5" y="41" as="geometry" />
         </mxCell>
         <mxCell id="LibraryFacade.methodsLine" parent="LibraryFacade" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="435" y="152" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryFacade.methods" parent="LibraryFacade" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+borrowItem(memberId, itemId) : Loan&lt;br&gt;+returnItem(loanId : String) : void&lt;br&gt;+reserveItem(memberId, itemId) : Reservation&lt;br&gt;+cancelReservation(reservationId : String) : void&lt;br&gt;+registerMember(id, name, email, type) : Member&lt;br&gt;+addItem(id, title, type : ItemType) : LibraryItem&lt;br&gt;+searchItems(keyword : String) : List&amp;lt;LibraryItem&amp;gt;&lt;br&gt;+getAllItems() : List&amp;lt;LibraryItem&amp;gt;&lt;br&gt;+getAllMembers() : List&amp;lt;Member&amp;gt;&lt;br&gt;+getActiveLoans() : List&amp;lt;Loan&amp;gt;&lt;br&gt;+getActiveReservations() : List&amp;lt;Reservation&amp;gt;&lt;br&gt;+getNotifications(memberId) : List&amp;lt;String&amp;gt;&lt;br&gt;+getActivityLog() : List&amp;lt;String&amp;gt;" vertex="1">
+        <mxCell id="LibraryFacade.methods" parent="LibraryFacade" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+LibraryFacade(dataStore : LibraryDataStore)&lt;br&gt;+borrowItem(memberId, itemId) : Loan&lt;br&gt;+returnItem(loanId : String) : void&lt;br&gt;+reserveItem(memberId, itemId) : Reservation&lt;br&gt;+cancelReservation(reservationId : String) : void&lt;br&gt;+registerMember(id, name, email, type) : Member&lt;br&gt;+addItem(id, title, type : ItemType) : LibraryItem&lt;br&gt;+searchItems(keyword : String) : List&amp;lt;LibraryItem&amp;gt;&lt;br&gt;+getAllItems() : List&amp;lt;LibraryItem&amp;gt;&lt;br&gt;+getAllMembers() : List&amp;lt;Member&amp;gt;&lt;br&gt;+getActiveLoans() : List&amp;lt;Loan&amp;gt;&lt;br&gt;+getActiveReservations() : List&amp;lt;Reservation&amp;gt;&lt;br&gt;+getNotifications(memberId) : List&amp;lt;String&amp;gt;&lt;br&gt;+getActivityLog() : List&amp;lt;String&amp;gt;" vertex="1">
           <mxGeometry height="270" width="425" x="5" y="153" as="geometry" />
         </mxCell>
-        <mxCell id="edge0" edge="1" parent="1" source="Main" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LibraryDataStore" value="creates and loads">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="edge0" edge="1" parent="1" source="Main" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LibraryDataStore" value="creates with data directory">
+          <mxGeometry relative="1" x="0.2146" y="-5" as="geometry">
+            <mxPoint as="offset" />
             <Array as="points">
               <mxPoint x="351.53" y="290.97" />
               <mxPoint x="398" y="309" />
@@ -602,6 +615,17 @@
             </Array>
           </mxGeometry>
         </mxCell>
+        <mxCell id="main-creates-facade" edge="1" parent="1" source="Main" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="LibraryFacade" value="creates facade with data store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="facade-loads-data-store" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.7;entryX=0.5;entryY=1;" target="LibraryDataStore" value="calls load() to replay events">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2775" y="1001" />
+              <mxPoint x="939" y="1001" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
@@ -628,13 +652,13 @@
         <mxCell id="LibraryFacade.fieldsLine" parent="LibraryFacade" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="435" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryFacade.fields" parent="LibraryFacade" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="-catalog : LibraryCatalog&lt;br&gt;-memberRegistry : MemberRegistry&lt;br&gt;-circulationService : CirculationService&lt;br&gt;-notifications : MemberNotification&lt;br&gt;-activityLog : ActivityLog" vertex="1">
+        <mxCell id="LibraryFacade.fields" parent="LibraryFacade" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="-dataStore : LibraryDataStore&lt;br&gt;-library : LibraryDataStore.LoadedLibrary" vertex="1">
           <mxGeometry height="110" width="425" x="5" y="41" as="geometry" />
         </mxCell>
         <mxCell id="LibraryFacade.methodsLine" parent="LibraryFacade" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="435" y="152" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryFacade.methods" parent="LibraryFacade" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+borrowItem(memberId, itemId) : Loan&lt;br&gt;+returnItem(loanId : String) : void&lt;br&gt;+reserveItem(memberId, itemId) : Reservation&lt;br&gt;+cancelReservation(reservationId : String) : void&lt;br&gt;+registerMember(id, name, email, type) : Member&lt;br&gt;+addItem(id, title, type : ItemType) : LibraryItem&lt;br&gt;+searchItems(keyword : String) : List&amp;lt;LibraryItem&amp;gt;&lt;br&gt;+getAllItems() : List&amp;lt;LibraryItem&amp;gt;&lt;br&gt;+getAllMembers() : List&amp;lt;Member&amp;gt;&lt;br&gt;+getActiveLoans() : List&amp;lt;Loan&amp;gt;&lt;br&gt;+getActiveReservations() : List&amp;lt;Reservation&amp;gt;&lt;br&gt;+getNotifications(memberId) : List&amp;lt;String&amp;gt;&lt;br&gt;+getActivityLog() : List&amp;lt;String&amp;gt;" vertex="1">
+        <mxCell id="LibraryFacade.methods" parent="LibraryFacade" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+LibraryFacade(dataStore : LibraryDataStore)&lt;br&gt;+borrowItem(memberId, itemId) : Loan&lt;br&gt;+returnItem(loanId : String) : void&lt;br&gt;+reserveItem(memberId, itemId) : Reservation&lt;br&gt;+cancelReservation(reservationId : String) : void&lt;br&gt;+registerMember(id, name, email, type) : Member&lt;br&gt;+addItem(id, title, type : ItemType) : LibraryItem&lt;br&gt;+searchItems(keyword : String) : List&amp;lt;LibraryItem&amp;gt;&lt;br&gt;+getAllItems() : List&amp;lt;LibraryItem&amp;gt;&lt;br&gt;+getAllMembers() : List&amp;lt;Member&amp;gt;&lt;br&gt;+getActiveLoans() : List&amp;lt;Loan&amp;gt;&lt;br&gt;+getActiveReservations() : List&amp;lt;Reservation&amp;gt;&lt;br&gt;+getNotifications(memberId) : List&amp;lt;String&amp;gt;&lt;br&gt;+getActivityLog() : List&amp;lt;String&amp;gt;" vertex="1">
           <mxGeometry height="270" width="425" x="5" y="153" as="geometry" />
         </mxCell>
         <mxCell id="p1" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#D6EBE7;swimlaneFillColor=#FFFFFF;" value="Subsystems &amp; Data (subsystems)" vertex="1">
@@ -823,7 +847,7 @@
         <mxCell id="BorrowingStrategy.methods" parent="BorrowingStrategy" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+canBorrow(activeLoans : int, itemType : ItemType) : boolean&lt;br&gt;+getMaxLoans() : int&lt;br&gt;+getLoanDays() : int" vertex="1">
           <mxGeometry height="70" width="506" x="5" y="41" as="geometry" />
         </mxCell>
-        <mxCell id="edge0" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryCatalog" value="searches">
+        <mxCell id="edge0" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryCatalog" value="searches via LoadedLibrary">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="840.42" y="529.5" />
@@ -832,7 +856,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge1" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="MemberRegistry" value="looks up">
+        <mxCell id="edge1" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="MemberRegistry" value="looks up via LoadedLibrary">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1288" y="647.4" />
@@ -840,7 +864,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge2" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="CirculationService" value="delegates to">
+        <mxCell id="edge2" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="CirculationService" value="delegates to via LoadedLibrary">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1033.1" y="617.2" />
@@ -848,7 +872,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge3" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="ActivityLog" value="reads">
+        <mxCell id="edge3" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="ActivityLog" value="reads via LoadedLibrary">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1520.5" y="652.7" />
@@ -856,7 +880,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge4" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="MemberNotification" value="reads">
+        <mxCell id="edge4" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="MemberNotification" value="reads via LoadedLibrary">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1666.2" y="552.8" />
@@ -1754,7 +1778,7 @@
         <mxCell id="Reservation.methods" parent="Reservation" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+isActive() : boolean&lt;br&gt;+deactivate() : void" vertex="1">
           <mxGeometry height="50" width="206.3" x="5" y="133" as="geometry" />
         </mxCell>
-        <mxCell id="edge0" edge="1" parent="1" source="Main" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LibraryDataStore" value="creates">
+        <mxCell id="edge0" edge="1" parent="1" source="Main" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LibraryDataStore" value="creates with data directory">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1849" y="262.6" />
@@ -1789,7 +1813,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge5" edge="1" parent="1" source="LibraryDataStore" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="CirculationService" value="creates and replays records">
+        <mxCell id="edge5" edge="1" parent="1" source="LibraryDataStore" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="CirculationService" value="replays saved events">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1768" y="524.95" />
@@ -1879,7 +1903,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="complete-model" name="Complete UML">
-    <mxGraphModel grid="1" gridSize="10" guides="1" page="0">
+    <mxGraphModel dx="1365" dy="949" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1890,31 +1914,10 @@
           <mxGeometry height="27" width="1250" x="25" y="58" as="geometry" />
         </mxCell>
         <mxCell id="package-0" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#DAE8F6;swimlaneFillColor=#FFFFFF;" value="MVC (UI &amp; Control)" vertex="1">
-          <mxGeometry height="561.0" width="958.0" x="2424.0" y="108.0" as="geometry" />
-        </mxCell>
-        <mxCell id="package-1" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#D6EBE7;swimlaneFillColor=#FFFFFF;" value="Subsystems &amp; Data (subsystems)" vertex="1">
-          <mxGeometry height="1143.0" width="2393.0" x="2091.0" y="841.0" as="geometry" />
-        </mxCell>
-        <mxCell id="package-2" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#DCE8F8;swimlaneFillColor=#FFFFFF;" value="Command Pattern" vertex="1">
-          <mxGeometry height="652.0" width="1549.0" x="534.0" y="399.0" as="geometry" />
-        </mxCell>
-        <mxCell id="package-3" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#E6DFF5;swimlaneFillColor=#FFFFFF;" value="Facade Pattern" vertex="1">
-          <mxGeometry height="516.0" width="494.0" x="32.0" y="711.0" as="geometry" />
-        </mxCell>
-        <mxCell id="package-4" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#F2E0E4;swimlaneFillColor=#FFFFFF;" value="Observer Pattern (observer)" vertex="1">
-          <mxGeometry height="944.0" width="978.0" x="4492.0" y="1328.0" as="geometry" />
-        </mxCell>
-        <mxCell id="package-5" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#F6E6CE;swimlaneFillColor=#FFFFFF;" value="Domain (domain)" vertex="1">
-          <mxGeometry height="1555.0" width="1227.0" x="2743.0" y="2032.0" as="geometry" />
-        </mxCell>
-        <mxCell id="package-6" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#DEEAF0;swimlaneFillColor=#FFFFFF;" value="Strategy Pattern (loanstrategy)" vertex="1">
-          <mxGeometry height="675.0" width="803.0" x="4367.0" y="2491.0" as="geometry" />
-        </mxCell>
-        <mxCell id="package-7" value="State Pattern (itemstate)" parent="1" vertex="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#E3ECDD;swimlaneFillColor=#FFFFFF;">
-          <mxGeometry as="geometry" x="1462.0" y="1370.0" width="621.0" height="1816.0" />
+          <mxGeometry height="561" width="958" x="2424" y="108" as="geometry" />
         </mxCell>
         <mxCell id="Main" parent="package-0" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="72" width="321.6" x="606.20" y="389.00" as="geometry" />
+          <mxGeometry height="72" width="321.6" x="606.2" y="389" as="geometry" />
         </mxCell>
         <mxCell id="Main.name" parent="Main" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DAE8F6;movable=0;" value="Main" vertex="1">
           <mxGeometry height="39" width="321.6" as="geometry" />
@@ -1926,7 +1929,7 @@
           <mxGeometry height="30" width="311.6" x="5" y="41" as="geometry" />
         </mxCell>
         <mxCell id="LibraryController" parent="package-0" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="144" width="232.5" x="30.75" y="62.00" as="geometry" />
+          <mxGeometry height="144" width="232.5" x="30.75" y="62" as="geometry" />
         </mxCell>
         <mxCell id="LibraryController.name" parent="LibraryController" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DAE8F6;movable=0;" value="LibraryController" vertex="1">
           <mxGeometry height="39" width="232.5" as="geometry" />
@@ -1944,7 +1947,7 @@
           <mxGeometry height="30" width="222.5" x="5" y="113" as="geometry" />
         </mxCell>
         <mxCell id="LibraryView" parent="package-0" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="212" width="499.8" x="30.10" y="319.00" as="geometry" />
+          <mxGeometry height="212" width="499.8" x="30.1" y="319" as="geometry" />
         </mxCell>
         <mxCell id="LibraryView.name" parent="LibraryView" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DAE8F6;movable=0;" value="LibraryView" vertex="1">
           <mxGeometry height="39" width="499.8" as="geometry" />
@@ -1952,11 +1955,14 @@
         <mxCell id="LibraryView.methodsLine" parent="LibraryView" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="499.8" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryView.methods" parent="LibraryView" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+showMenu() : void&lt;br&gt;+showItems(items : List&amp;lt;LibraryItem&amp;gt;) : void&lt;br&gt;+showMembers(members : List&amp;lt;Member&amp;gt;) : void&lt;br&gt;+showLoans(loans : List&amp;lt;Loan&amp;gt;) : void&lt;br&gt;+showReservations(reservations : List&amp;lt;Reservation&amp;gt;) : void&lt;br&gt;+showNotifications(messages : List&amp;lt;String&amp;gt;) : void&lt;br&gt;+showLog(logs : List&amp;lt;String&amp;gt;) : void&lt;br&gt;+showMessage(msg : String) : void" vertex="1">
+        <mxCell id="LibraryView.methods" parent="LibraryView" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+showMenu() : void&lt;br&gt;+readLine(prompt : String) : String&lt;br&gt;+showItems(items : List&amp;lt;LibraryItem&amp;gt;) : void&lt;br&gt;+showMembers(members : List&amp;lt;Member&amp;gt;) : void&lt;br&gt;+showLoans(loans : List&amp;lt;Loan&amp;gt;) : void&lt;br&gt;+showReservations(reservations : List&amp;lt;Reservation&amp;gt;) : void&lt;br&gt;+showNotifications(messages : List&amp;lt;String&amp;gt;) : void&lt;br&gt;+showLogiLogs(logs : List&amp;lt;String&amp;gt;) : void&lt;br&gt;+showMessage(msg : String) : void" vertex="1">
           <mxGeometry height="170" width="489.8" x="5" y="41" as="geometry" />
         </mxCell>
+        <mxCell id="package-1" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#D6EBE7;swimlaneFillColor=#FFFFFF;" value="Subsystems &amp; Data (subsystems)" vertex="1">
+          <mxGeometry height="1143" width="2393" x="2091" y="841" as="geometry" />
+        </mxCell>
         <mxCell id="LibraryDataStore" parent="package-1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="164" width="467.4" x="1534.30" y="62.00" as="geometry" />
+          <mxGeometry height="164" width="467.4" x="1534.3" y="62" as="geometry" />
         </mxCell>
         <mxCell id="LibraryDataStore.name" parent="LibraryDataStore" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#D6EBE7;movable=0;" value="LibraryDataStore" vertex="1">
           <mxGeometry height="39" width="467.4" as="geometry" />
@@ -1974,7 +1980,7 @@
           <mxGeometry height="90" width="457.4" x="5" y="73" as="geometry" />
         </mxCell>
         <mxCell id="LibraryCatalog" parent="package-1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="164" width="435" x="29.50" y="529.00" as="geometry" />
+          <mxGeometry height="164" width="435" x="29.5" y="529" as="geometry" />
         </mxCell>
         <mxCell id="LibraryCatalog.name" parent="LibraryCatalog" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#D6EBE7;movable=0;" value="LibraryCatalog" vertex="1">
           <mxGeometry height="39" width="435" as="geometry" />
@@ -1992,7 +1998,7 @@
           <mxGeometry height="90" width="425" x="5" y="73" as="geometry" />
         </mxCell>
         <mxCell id="MemberRegistry" parent="package-1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="144" width="345.9" x="541.05" y="539.00" as="geometry" />
+          <mxGeometry height="144" width="345.9" x="541.05" y="539" as="geometry" />
         </mxCell>
         <mxCell id="MemberRegistry.name" parent="MemberRegistry" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#D6EBE7;movable=0;" value="MemberRegistry" vertex="1">
           <mxGeometry height="39" width="345.9" as="geometry" />
@@ -2010,7 +2016,7 @@
           <mxGeometry height="70" width="335.9" x="5" y="73" as="geometry" />
         </mxCell>
         <mxCell id="CirculationService" parent="package-1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="284" width="540.3" x="962.85" y="469.00" as="geometry" />
+          <mxGeometry height="284" width="540.3" x="962.85" y="469" as="geometry" />
         </mxCell>
         <mxCell id="CirculationService.name" parent="CirculationService" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#D6EBE7;movable=0;" value="CirculationService" vertex="1">
           <mxGeometry height="39" width="540.3" as="geometry" />
@@ -2028,7 +2034,7 @@
           <mxGeometry height="150" width="530.3" x="5" y="133" as="geometry" />
         </mxCell>
         <mxCell id="CsvFile" parent="package-1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="92" width="378.3" x="1578.85" y="565.00" as="geometry" />
+          <mxGeometry height="92" width="378.3" x="1578.85" y="565" as="geometry" />
         </mxCell>
         <mxCell id="CsvFile.name" parent="CsvFile" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#D6EBE7;movable=0;" value="CsvFile" vertex="1">
           <mxGeometry height="39" width="378.3" as="geometry" />
@@ -2040,7 +2046,7 @@
           <mxGeometry height="50" width="368.3" x="5" y="41" as="geometry" />
         </mxCell>
         <mxCell id="RowConsumer" parent="package-1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="72" width="305.4" x="1767.30" y="1011.00" as="geometry" />
+          <mxGeometry height="72" width="305.4" x="1767.3" y="1011" as="geometry" />
         </mxCell>
         <mxCell id="RowConsumer.name" parent="RowConsumer" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#D6EBE7;movable=0;" value="«interface»  RowConsumer" vertex="1">
           <mxGeometry height="39" width="305.4" as="geometry" />
@@ -2052,7 +2058,7 @@
           <mxGeometry height="30" width="295.4" x="5" y="41" as="geometry" />
         </mxCell>
         <mxCell id="LoadedLibrary" parent="package-1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="152" width="329.7" x="2033.15" y="535.00" as="geometry" />
+          <mxGeometry height="152" width="329.7" x="2033.15" y="535" as="geometry" />
         </mxCell>
         <mxCell id="LoadedLibrary.name" parent="LoadedLibrary" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#D6EBE7;movable=0;" value="«record»  LoadedLibrary" vertex="1">
           <mxGeometry height="39" width="329.7" as="geometry" />
@@ -2064,7 +2070,7 @@
           <mxGeometry height="110" width="319.7" x="5" y="41" as="geometry" />
         </mxCell>
         <mxCell id="CirculationRecord" parent="package-1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="132" width="232.5" x="1458.75" y="981.00" as="geometry" />
+          <mxGeometry height="132" width="232.5" x="1458.75" y="981" as="geometry" />
         </mxCell>
         <mxCell id="CirculationRecord.name" parent="CirculationRecord" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#D6EBE7;movable=0;" value="«record»  CirculationRecord" vertex="1">
           <mxGeometry height="39" width="232.5" as="geometry" />
@@ -2075,8 +2081,11 @@
         <mxCell id="CirculationRecord.methods" parent="CirculationRecord" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+event() : LibraryEvent&lt;br&gt;+recordId() : String&lt;br&gt;+borrowDate() : LocalDate&lt;br&gt;+dueDate() : LocalDate" vertex="1">
           <mxGeometry height="90" width="222.5" x="5" y="41" as="geometry" />
         </mxCell>
+        <mxCell id="package-2" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#DCE8F8;swimlaneFillColor=#FFFFFF;" value="Command Pattern" vertex="1">
+          <mxGeometry height="652" width="1549" x="534" y="399" as="geometry" />
+        </mxCell>
         <mxCell id="CommandInvoker" parent="package-2" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="72" width="289.2" x="1230.40" y="98.00" as="geometry" />
+          <mxGeometry height="72" width="289.2" x="1230.4" y="98" as="geometry" />
         </mxCell>
         <mxCell id="CommandInvoker.name" parent="CommandInvoker" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DCE8F8;movable=0;" value="CommandInvoker" vertex="1">
           <mxGeometry height="39" width="289.2" as="geometry" />
@@ -2088,7 +2097,7 @@
           <mxGeometry height="30" width="279.2" x="5" y="41" as="geometry" />
         </mxCell>
         <mxCell id="Command" parent="package-2" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="72" width="183.9" x="883.05" y="550.00" as="geometry" />
+          <mxGeometry height="72" width="183.9" x="883.05" y="550" as="geometry" />
         </mxCell>
         <mxCell id="Command.name" parent="Command" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DCE8F8;movable=0;" value="«interface»  Command" vertex="1">
           <mxGeometry height="39" width="183.9" as="geometry" />
@@ -2100,7 +2109,7 @@
           <mxGeometry height="30" width="173.9" x="5" y="41" as="geometry" />
         </mxCell>
         <mxCell id="BorrowItemCommand" parent="package-2" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="144" width="216.3" x="937.85" y="62.00" as="geometry" />
+          <mxGeometry height="183" width="216.3" x="937.85" y="62" as="geometry" />
         </mxCell>
         <mxCell id="BorrowItemCommand.name" parent="BorrowItemCommand" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DCE8F8;movable=0;" value="BorrowItemCommand" vertex="1">
           <mxGeometry height="39" width="216.3" as="geometry" />
@@ -2114,11 +2123,11 @@
         <mxCell id="BorrowItemCommand.methodsLine" parent="BorrowItemCommand" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="216.3" y="112" as="geometry" />
         </mxCell>
-        <mxCell id="BorrowItemCommand.methods" parent="BorrowItemCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+execute() : String" vertex="1">
-          <mxGeometry height="30" width="206.3" x="5" y="113" as="geometry" />
+        <mxCell id="BorrowItemCommand.methods" parent="BorrowItemCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+BorrowItemCommand(&lt;br&gt;facade : LibraryFacade,&lt;br&gt;memberId : String, itemId : String)&lt;br&gt;+execute() : String" vertex="1">
+          <mxGeometry height="69" width="206.3" x="5" y="113" as="geometry" />
         </mxCell>
         <mxCell id="ReturnItemCommand" parent="package-2" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="124" width="216.3" x="645.85" y="72.00" as="geometry" />
+          <mxGeometry height="163" width="216.3" x="645.85" y="72" as="geometry" />
         </mxCell>
         <mxCell id="ReturnItemCommand.name" parent="ReturnItemCommand" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DCE8F8;movable=0;" value="ReturnItemCommand" vertex="1">
           <mxGeometry height="39" width="216.3" as="geometry" />
@@ -2132,11 +2141,11 @@
         <mxCell id="ReturnItemCommand.methodsLine" parent="ReturnItemCommand" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="216.3" y="92" as="geometry" />
         </mxCell>
-        <mxCell id="ReturnItemCommand.methods" parent="ReturnItemCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+execute() : String" vertex="1">
-          <mxGeometry height="30" width="206.3" x="5" y="93" as="geometry" />
+        <mxCell id="ReturnItemCommand.methods" parent="ReturnItemCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+ReturnItemCommand(&lt;br&gt;facade : LibraryFacade,&lt;br&gt;loanId : String)&lt;br&gt;+execute() : String" vertex="1">
+          <mxGeometry height="69" width="206.3" x="5" y="93" as="geometry" />
         </mxCell>
         <mxCell id="ReserveItemCommand" parent="package-2" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="144" width="216.3" x="353.85" y="62.00" as="geometry" />
+          <mxGeometry height="183" width="216.3" x="353.85" y="62" as="geometry" />
         </mxCell>
         <mxCell id="ReserveItemCommand.name" parent="ReserveItemCommand" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DCE8F8;movable=0;" value="ReserveItemCommand" vertex="1">
           <mxGeometry height="39" width="216.3" as="geometry" />
@@ -2150,11 +2159,11 @@
         <mxCell id="ReserveItemCommand.methodsLine" parent="ReserveItemCommand" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="216.3" y="112" as="geometry" />
         </mxCell>
-        <mxCell id="ReserveItemCommand.methods" parent="ReserveItemCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+execute() : String" vertex="1">
-          <mxGeometry height="30" width="206.3" x="5" y="113" as="geometry" />
+        <mxCell id="ReserveItemCommand.methods" parent="ReserveItemCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+ReserveItemCommand(&lt;br&gt;facade : LibraryFacade,&lt;br&gt;memberId : String, itemId : String)&lt;br&gt;+execute() : String" vertex="1">
+          <mxGeometry height="69" width="206.3" x="5" y="113" as="geometry" />
         </mxCell>
         <mxCell id="CancelReservationCommand" parent="package-2" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="124" width="248" x="30.00" y="72.00" as="geometry" />
+          <mxGeometry height="163" width="248" x="30" y="72" as="geometry" />
         </mxCell>
         <mxCell id="CancelReservationCommand.name" parent="CancelReservationCommand" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DCE8F8;movable=0;" value="CancelReservationCommand" vertex="1">
           <mxGeometry height="39" width="248" as="geometry" />
@@ -2168,11 +2177,14 @@
         <mxCell id="CancelReservationCommand.methodsLine" parent="CancelReservationCommand" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="248" y="92" as="geometry" />
         </mxCell>
-        <mxCell id="CancelReservationCommand.methods" parent="CancelReservationCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+execute() : String" vertex="1">
-          <mxGeometry height="30" width="238" x="5" y="93" as="geometry" />
+        <mxCell id="CancelReservationCommand.methods" parent="CancelReservationCommand" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+CancelReservationCommand(&lt;br&gt;facade : LibraryFacade,&lt;br&gt;reservationId : String)&lt;br&gt;+execute() : String" vertex="1">
+          <mxGeometry height="69" width="238" x="5" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="package-3" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#E6DFF5;swimlaneFillColor=#FFFFFF;" value="Facade Pattern" vertex="1">
+          <mxGeometry height="516" width="494" x="32" y="711" as="geometry" />
         </mxCell>
         <mxCell id="LibraryFacade" parent="package-3" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="424" width="435" x="29.50" y="62.00" as="geometry" />
+          <mxGeometry height="424" width="435" x="29.5" y="62" as="geometry" />
         </mxCell>
         <mxCell id="LibraryFacade.name" parent="LibraryFacade" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#E6DFF5;movable=0;" value="LibraryFacade" vertex="1">
           <mxGeometry height="39" width="435" as="geometry" />
@@ -2180,17 +2192,20 @@
         <mxCell id="LibraryFacade.fieldsLine" parent="LibraryFacade" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="435" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryFacade.fields" parent="LibraryFacade" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="-catalog : LibraryCatalog&lt;br&gt;-memberRegistry : MemberRegistry&lt;br&gt;-circulationService : CirculationService&lt;br&gt;-notifications : MemberNotification&lt;br&gt;-activityLog : ActivityLog" vertex="1">
+        <mxCell id="LibraryFacade.fields" parent="LibraryFacade" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="-dataStore : LibraryDataStore&lt;br&gt;-library : LibraryDataStore.LoadedLibrary" vertex="1">
           <mxGeometry height="110" width="425" x="5" y="41" as="geometry" />
         </mxCell>
         <mxCell id="LibraryFacade.methodsLine" parent="LibraryFacade" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
           <mxGeometry height="1" width="435" y="152" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryFacade.methods" parent="LibraryFacade" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+borrowItem(memberId, itemId) : Loan&lt;br&gt;+returnItem(loanId : String) : void&lt;br&gt;+reserveItem(memberId, itemId) : Reservation&lt;br&gt;+cancelReservation(reservationId : String) : void&lt;br&gt;+registerMember(id, name, email, type) : Member&lt;br&gt;+addItem(id, title, type : ItemType) : LibraryItem&lt;br&gt;+searchItems(keyword : String) : List&amp;lt;LibraryItem&amp;gt;&lt;br&gt;+getAllItems() : List&amp;lt;LibraryItem&amp;gt;&lt;br&gt;+getAllMembers() : List&amp;lt;Member&amp;gt;&lt;br&gt;+getActiveLoans() : List&amp;lt;Loan&amp;gt;&lt;br&gt;+getActiveReservations() : List&amp;lt;Reservation&amp;gt;&lt;br&gt;+getNotifications(memberId) : List&amp;lt;String&amp;gt;&lt;br&gt;+getActivityLog() : List&amp;lt;String&amp;gt;" vertex="1">
+        <mxCell id="LibraryFacade.methods" parent="LibraryFacade" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+LibraryFacade(dataStore : LibraryDataStore)&lt;br&gt;+borrowItem(memberId, itemId) : Loan&lt;br&gt;+returnItem(loanId : String) : void&lt;br&gt;+reserveItem(memberId, itemId) : Reservation&lt;br&gt;+cancelReservation(reservationId : String) : void&lt;br&gt;+registerMember(id, name, email, type) : Member&lt;br&gt;+addItem(id, title, type : ItemType) : LibraryItem&lt;br&gt;+searchItems(keyword : String) : List&amp;lt;LibraryItem&amp;gt;&lt;br&gt;+getAllItems() : List&amp;lt;LibraryItem&amp;gt;&lt;br&gt;+getAllMembers() : List&amp;lt;Member&amp;gt;&lt;br&gt;+getActiveLoans() : List&amp;lt;Loan&amp;gt;&lt;br&gt;+getActiveReservations() : List&amp;lt;Reservation&amp;gt;&lt;br&gt;+getNotifications(memberId) : List&amp;lt;String&amp;gt;&lt;br&gt;+getActivityLog() : List&amp;lt;String&amp;gt;" vertex="1">
           <mxGeometry height="270" width="425" x="5" y="153" as="geometry" />
         </mxCell>
+        <mxCell id="package-4" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#F2E0E4;swimlaneFillColor=#FFFFFF;" value="Observer Pattern (observer)" vertex="1">
+          <mxGeometry height="944" width="978" x="4492" y="1328" as="geometry" />
+        </mxCell>
         <mxCell id="ActivityLog" parent="package-4" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="124" width="321.6" x="523.20" y="62.00" as="geometry" />
+          <mxGeometry height="124" width="321.6" x="523.2" y="62" as="geometry" />
         </mxCell>
         <mxCell id="ActivityLog.name" parent="ActivityLog" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F2E0E4;movable=0;" value="ActivityLog" vertex="1">
           <mxGeometry height="39" width="321.6" as="geometry" />
@@ -2208,7 +2223,7 @@
           <mxGeometry height="50" width="311.6" x="5" y="73" as="geometry" />
         </mxCell>
         <mxCell id="MemberNotification" parent="package-4" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="124" width="402.6" x="544.70" y="315.00" as="geometry" />
+          <mxGeometry height="124" width="402.6" x="544.7" y="315" as="geometry" />
         </mxCell>
         <mxCell id="MemberNotification.name" parent="MemberNotification" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F2E0E4;movable=0;" value="MemberNotification" vertex="1">
           <mxGeometry height="39" width="402.6" as="geometry" />
@@ -2225,56 +2240,59 @@
         <mxCell id="MemberNotification.methods" parent="MemberNotification" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+update(event : LibraryEvent) : void&lt;br&gt;+getMessages(memberId : String) : List&amp;lt;String&amp;gt;" vertex="1">
           <mxGeometry height="50" width="392.6" x="5" y="73" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEventPublisher" value="" parent="package-4" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="30.65" y="488.00" width="410.70" height="144.00" />
+        <mxCell id="LibraryEventPublisher" parent="package-4" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="144" width="410.7" x="30.65" y="488" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEventPublisher.name" value="LibraryEventPublisher" parent="LibraryEventPublisher" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F2E0E4;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="410.70" height="39.00" />
+        <mxCell id="LibraryEventPublisher.name" parent="LibraryEventPublisher" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F2E0E4;movable=0;" value="LibraryEventPublisher" vertex="1">
+          <mxGeometry height="39" width="410.7" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEventPublisher.fieldsLine" value="" parent="LibraryEventPublisher" vertex="1" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="40.00" width="410.70" height="1.00" />
+        <mxCell id="LibraryEventPublisher.fieldsLine" parent="LibraryEventPublisher" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="410.7" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEventPublisher.fields" value="-observers : List&amp;lt;LibraryObserver&amp;gt;" parent="LibraryEventPublisher" vertex="1" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;">
-          <mxGeometry as="geometry" x="5.00" y="41.00" width="400.70" height="30.00" />
+        <mxCell id="LibraryEventPublisher.fields" parent="LibraryEventPublisher" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="-observers : List&amp;lt;LibraryObserver&amp;gt;" vertex="1">
+          <mxGeometry height="30" width="400.7" x="5" y="41" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEventPublisher.methodsLine" value="" parent="LibraryEventPublisher" vertex="1" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="72.00" width="410.70" height="1.00" />
+        <mxCell id="LibraryEventPublisher.methodsLine" parent="LibraryEventPublisher" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="410.7" y="72" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEventPublisher.methods" value="+subscribe(observer : LibraryObserver) : void&lt;br&gt;+unsubscribe(observer : LibraryObserver) : void&lt;br&gt;+publish(event : LibraryEvent) : void" parent="LibraryEventPublisher" vertex="1" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;">
-          <mxGeometry as="geometry" x="5.00" y="73.00" width="400.70" height="70.00" />
+        <mxCell id="LibraryEventPublisher.methods" parent="LibraryEventPublisher" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+subscribe(observer : LibraryObserver) : void&lt;br&gt;+unsubscribe(observer : LibraryObserver) : void&lt;br&gt;+publish(event : LibraryEvent) : void" vertex="1">
+          <mxGeometry height="70" width="400.7" x="5" y="73" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryObserver" value="" parent="package-4" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="287.20" y="842.00" width="321.60" height="72.00" />
+        <mxCell id="LibraryObserver" parent="package-4" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="72" width="321.6" x="287.2" y="842" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryObserver.name" value="«interface»  LibraryObserver" parent="LibraryObserver" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F2E0E4;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="321.60" height="39.00" />
+        <mxCell id="LibraryObserver.name" parent="LibraryObserver" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F2E0E4;movable=0;" value="«interface»  LibraryObserver" vertex="1">
+          <mxGeometry height="39" width="321.6" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryObserver.methodsLine" value="" parent="LibraryObserver" vertex="1" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="40.00" width="321.60" height="1.00" />
+        <mxCell id="LibraryObserver.methodsLine" parent="LibraryObserver" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="321.6" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryObserver.methods" value="+update(event : LibraryEvent) : void" parent="LibraryObserver" vertex="1" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;">
-          <mxGeometry as="geometry" x="5.00" y="41.00" width="311.60" height="30.00" />
+        <mxCell id="LibraryObserver.methods" parent="LibraryObserver" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+update(event : LibraryEvent) : void" vertex="1">
+          <mxGeometry height="30" width="311.6" x="5" y="41" as="geometry" />
         </mxCell>
-        <mxCell id="AppendOnlyEntries" value="" parent="package-4" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="596.50" y="498.00" width="273.00" height="124.00" />
+        <mxCell id="AppendOnlyEntries" parent="package-4" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="124" width="273" x="596.5" y="498" as="geometry" />
         </mxCell>
-        <mxCell id="AppendOnlyEntries.name" value="AppendOnlyEntries" parent="AppendOnlyEntries" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F2E0E4;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="273.00" height="39.00" />
+        <mxCell id="AppendOnlyEntries.name" parent="AppendOnlyEntries" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F2E0E4;movable=0;" value="AppendOnlyEntries" vertex="1">
+          <mxGeometry height="39" width="273" as="geometry" />
         </mxCell>
-        <mxCell id="AppendOnlyEntries.fieldsLine" value="" parent="AppendOnlyEntries" vertex="1" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="40.00" width="273.00" height="1.00" />
+        <mxCell id="AppendOnlyEntries.fieldsLine" parent="AppendOnlyEntries" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="273" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="AppendOnlyEntries.fields" value="-entries : List&amp;lt;String&amp;gt;" parent="AppendOnlyEntries" vertex="1" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;">
-          <mxGeometry as="geometry" x="5.00" y="41.00" width="263.00" height="30.00" />
+        <mxCell id="AppendOnlyEntries.fields" parent="AppendOnlyEntries" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="-entries : List&amp;lt;String&amp;gt;" vertex="1">
+          <mxGeometry height="30" width="263" x="5" y="41" as="geometry" />
         </mxCell>
-        <mxCell id="AppendOnlyEntries.methodsLine" value="" parent="AppendOnlyEntries" vertex="1" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="72.00" width="273.00" height="1.00" />
+        <mxCell id="AppendOnlyEntries.methodsLine" parent="AppendOnlyEntries" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="273" y="72" as="geometry" />
         </mxCell>
-        <mxCell id="AppendOnlyEntries.methods" value="~append(entry : String) : void&lt;br&gt;~snapshot() : List&amp;lt;String&amp;gt;" parent="AppendOnlyEntries" vertex="1" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;">
-          <mxGeometry as="geometry" x="5.00" y="73.00" width="263.00" height="50.00" />
+        <mxCell id="AppendOnlyEntries.methods" parent="AppendOnlyEntries" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="~append(entry : String) : void&lt;br&gt;~snapshot() : List&amp;lt;String&amp;gt;" vertex="1">
+          <mxGeometry height="50" width="263" x="5" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="package-5" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#F6E6CE;swimlaneFillColor=#FFFFFF;" value="Domain (domain)" vertex="1">
+          <mxGeometry height="1555" width="1227" x="2743" y="2032" as="geometry" />
         </mxCell>
         <mxCell id="LibraryItem" parent="package-5" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="284" width="345.9" x="851.05" y="399.00" as="geometry" />
+          <mxGeometry height="284" width="345.9" x="851.05" y="399" as="geometry" />
         </mxCell>
         <mxCell id="LibraryItem.name" parent="LibraryItem" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F6E6CE;movable=0;" value="LibraryItem" vertex="1">
           <mxGeometry height="39" width="345.9" as="geometry" />
@@ -2292,7 +2310,7 @@
           <mxGeometry height="150" width="335.9" x="5" y="133" as="geometry" />
         </mxCell>
         <mxCell id="Member" parent="package-5" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="184" width="426.9" x="30.55" y="449.00" as="geometry" />
+          <mxGeometry height="184" width="426.9" x="30.55" y="449" as="geometry" />
         </mxCell>
         <mxCell id="Member.name" parent="Member" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F6E6CE;movable=0;" value="Member" vertex="1">
           <mxGeometry height="39" width="426.9" as="geometry" />
@@ -2310,7 +2328,7 @@
           <mxGeometry height="50" width="416.9" x="5" y="133" as="geometry" />
         </mxCell>
         <mxCell id="Loan" parent="package-5" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="224" width="216.3" x="559.85" y="62.00" as="geometry" />
+          <mxGeometry height="224" width="216.3" x="559.85" y="62" as="geometry" />
         </mxCell>
         <mxCell id="Loan.name" parent="Loan" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F6E6CE;movable=0;" value="Loan" vertex="1">
           <mxGeometry height="39" width="216.3" as="geometry" />
@@ -2328,7 +2346,7 @@
           <mxGeometry height="50" width="206.3" x="5" y="173" as="geometry" />
         </mxCell>
         <mxCell id="Reservation" parent="package-5" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="184" width="216.3" x="851.85" y="82.00" as="geometry" />
+          <mxGeometry height="184" width="216.3" x="851.85" y="82" as="geometry" />
         </mxCell>
         <mxCell id="Reservation.name" parent="Reservation" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F6E6CE;movable=0;" value="Reservation" vertex="1">
           <mxGeometry height="39" width="216.3" as="geometry" />
@@ -2345,68 +2363,71 @@
         <mxCell id="Reservation.methods" parent="Reservation" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+isActive() : boolean&lt;br&gt;+deactivate() : void" vertex="1">
           <mxGeometry height="50" width="206.3" x="5" y="133" as="geometry" />
         </mxCell>
-        <mxCell id="ItemType" value="" parent="package-5" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="987.00" y="1423.00" width="164.00" height="92.00" />
+        <mxCell id="ItemType" parent="package-5" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="92" width="164" x="987" y="1423" as="geometry" />
         </mxCell>
-        <mxCell id="ItemType.name" value="«enum»  ItemType" parent="ItemType" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F6E6CE;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="164.00" height="39.00" />
+        <mxCell id="ItemType.name" parent="ItemType" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F6E6CE;movable=0;" value="«enum»  ItemType" vertex="1">
+          <mxGeometry height="39" width="164" as="geometry" />
         </mxCell>
-        <mxCell id="ItemType.fieldsLine" value="" parent="ItemType" vertex="1" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="40.00" width="164.00" height="1.00" />
+        <mxCell id="ItemType.fieldsLine" parent="ItemType" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="164" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="ItemType.fields" value="BOOK&lt;br&gt;MAGAZINE" parent="ItemType" vertex="1" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;">
-          <mxGeometry as="geometry" x="5.00" y="41.00" width="154.00" height="50.00" />
+        <mxCell id="ItemType.fields" parent="ItemType" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="BOOK&lt;br&gt;MAGAZINE" vertex="1">
+          <mxGeometry height="50" width="154" x="5" y="41" as="geometry" />
         </mxCell>
-        <mxCell id="ItemStatus" value="" parent="package-5" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="30.00" y="1413.00" width="164.00" height="112.00" />
+        <mxCell id="ItemStatus" parent="package-5" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="112" width="164" x="30" y="1413" as="geometry" />
         </mxCell>
-        <mxCell id="ItemStatus.name" value="«enum»  ItemStatus" parent="ItemStatus" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F6E6CE;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="164.00" height="39.00" />
+        <mxCell id="ItemStatus.name" parent="ItemStatus" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F6E6CE;movable=0;" value="«enum»  ItemStatus" vertex="1">
+          <mxGeometry height="39" width="164" as="geometry" />
         </mxCell>
-        <mxCell id="ItemStatus.fieldsLine" value="" parent="ItemStatus" vertex="1" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="40.00" width="164.00" height="1.00" />
+        <mxCell id="ItemStatus.fieldsLine" parent="ItemStatus" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="164" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="ItemStatus.fields" value="AVAILABLE&lt;br&gt;BORROWED&lt;br&gt;RESERVED" parent="ItemStatus" vertex="1" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;">
-          <mxGeometry as="geometry" x="5.00" y="41.00" width="154.00" height="70.00" />
+        <mxCell id="ItemStatus.fields" parent="ItemStatus" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="AVAILABLE&lt;br&gt;BORROWED&lt;br&gt;RESERVED" vertex="1">
+          <mxGeometry height="70" width="154" x="5" y="41" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEvent" value="" parent="package-5" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="533.70" y="449.00" width="240.60" height="184.00" />
+        <mxCell id="LibraryEvent" parent="package-5" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="184" width="240.6" x="533.7" y="449" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEvent.name" value="LibraryEvent" parent="LibraryEvent" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F6E6CE;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="240.60" height="39.00" />
+        <mxCell id="LibraryEvent.name" parent="LibraryEvent" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F6E6CE;movable=0;" value="LibraryEvent" vertex="1">
+          <mxGeometry height="39" width="240.6" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEvent.fieldsLine" value="" parent="LibraryEvent" vertex="1" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="40.00" width="240.60" height="1.00" />
+        <mxCell id="LibraryEvent.fieldsLine" parent="LibraryEvent" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="240.6" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEvent.fields" value="-type : LibraryEventType&lt;br&gt;-timestamp : LocalDateTime&lt;br&gt;-memberId : String&lt;br&gt;-itemId : String&lt;br&gt;-message : String" parent="LibraryEvent" vertex="1" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;">
-          <mxGeometry as="geometry" x="5.00" y="41.00" width="230.60" height="110.00" />
+        <mxCell id="LibraryEvent.fields" parent="LibraryEvent" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="-type : LibraryEventType&lt;br&gt;-timestamp : LocalDateTime&lt;br&gt;-memberId : String&lt;br&gt;-itemId : String&lt;br&gt;-message : String" vertex="1">
+          <mxGeometry height="110" width="230.6" x="5" y="41" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEvent.methodsLine" value="" parent="LibraryEvent" vertex="1" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="152.00" width="240.60" height="1.00" />
+        <mxCell id="LibraryEvent.methodsLine" parent="LibraryEvent" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="240.6" y="152" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEvent.methods" value="+getMessage() : String" parent="LibraryEvent" vertex="1" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;">
-          <mxGeometry as="geometry" x="5.00" y="153.00" width="230.60" height="30.00" />
+        <mxCell id="LibraryEvent.methods" parent="LibraryEvent" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+getMessage() : String" vertex="1">
+          <mxGeometry height="30" width="230.6" x="5" y="153" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEventType" value="" parent="package-5" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="452.60" y="796.00" width="418.80" height="504.00" />
+        <mxCell id="LibraryEventType" parent="package-5" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="504" width="418.8" x="452.6" y="796" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEventType.name" value="«enum»  LibraryEventType" parent="LibraryEventType" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F6E6CE;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="418.80" height="39.00" />
+        <mxCell id="LibraryEventType.name" parent="LibraryEventType" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#F6E6CE;movable=0;" value="«enum»  LibraryEventType" vertex="1">
+          <mxGeometry height="39" width="418.8" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEventType.fieldsLine" value="" parent="LibraryEventType" vertex="1" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="40.00" width="418.80" height="1.00" />
+        <mxCell id="LibraryEventType.fieldsLine" parent="LibraryEventType" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="418.8" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEventType.fields" value="LOAN_BORROWED&lt;br&gt;LOAN_RETURNED&lt;br&gt;RESERVATION_CREATED&lt;br&gt;RESERVATION_CANCELLED&lt;br&gt;RESERVATION_READY&lt;br&gt;BORROW_FAILED_MAX_LOANS&lt;br&gt;BORROW_FAILED_ITEM_UNAVAILABLE&lt;br&gt;BORROW_FAILED_ITEM_TYPE_NOT_ALLOWED&lt;br&gt;BORROW_FAILED_ITEM_NOT_FOUND&lt;br&gt;BORROW_FAILED_MEMBER_NOT_FOUND&lt;br&gt;BORROW_FAILED_NO_STRATEGY&lt;br&gt;RESERVATION_FAILED_ITEM_AVAILABLE&lt;br&gt;RESERVATION_FAILED_ALREADY_QUEUED&lt;br&gt;RETURN_FAILED_LOAN_INACTIVE&lt;br&gt;RESERVATION_CANCEL_FAILED_INACTIVE&lt;br&gt;RETURN_FAILED_LOAN_NOT_FOUND&lt;br&gt;RESERVATION_CANCEL_FAILED_NOT_FOUND&lt;br&gt;-failure : boolean&lt;br&gt;-messageTemplate : String" parent="LibraryEventType" vertex="1" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;">
-          <mxGeometry as="geometry" x="5.00" y="41.00" width="408.80" height="390.00" />
+        <mxCell id="LibraryEventType.fields" parent="LibraryEventType" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="LOAN_BORROWED&lt;br&gt;LOAN_RETURNED&lt;br&gt;RESERVATION_CREATED&lt;br&gt;RESERVATION_CANCELLED&lt;br&gt;RESERVATION_READY&lt;br&gt;BORROW_FAILED_MAX_LOANS&lt;br&gt;BORROW_FAILED_ITEM_UNAVAILABLE&lt;br&gt;BORROW_FAILED_ITEM_TYPE_NOT_ALLOWED&lt;br&gt;BORROW_FAILED_ITEM_NOT_FOUND&lt;br&gt;BORROW_FAILED_MEMBER_NOT_FOUND&lt;br&gt;BORROW_FAILED_NO_STRATEGY&lt;br&gt;RESERVATION_FAILED_ITEM_AVAILABLE&lt;br&gt;RESERVATION_FAILED_ALREADY_QUEUED&lt;br&gt;RETURN_FAILED_LOAN_INACTIVE&lt;br&gt;RESERVATION_CANCEL_FAILED_INACTIVE&lt;br&gt;RETURN_FAILED_LOAN_NOT_FOUND&lt;br&gt;RESERVATION_CANCEL_FAILED_NOT_FOUND&lt;br&gt;-failure : boolean&lt;br&gt;-messageTemplate : String" vertex="1">
+          <mxGeometry height="390" width="408.8" x="5" y="41" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEventType.methodsLine" value="" parent="LibraryEventType" vertex="1" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="432.00" width="418.80" height="1.00" />
+        <mxCell id="LibraryEventType.methodsLine" parent="LibraryEventType" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="418.8" y="432" as="geometry" />
         </mxCell>
-        <mxCell id="LibraryEventType.methods" value="+isFailure() : boolean&lt;br&gt;+formatMessage(memberId, itemId) : String&lt;br&gt;~formatUnknownRecord(recordId : String) : String" parent="LibraryEventType" vertex="1" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;">
-          <mxGeometry as="geometry" x="5.00" y="433.00" width="408.80" height="70.00" />
+        <mxCell id="LibraryEventType.methods" parent="LibraryEventType" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+isFailure() : boolean&lt;br&gt;+formatMessage(memberId, itemId) : String&lt;br&gt;~formatUnknownRecord(recordId : String) : String" vertex="1">
+          <mxGeometry height="70" width="408.8" x="5" y="433" as="geometry" />
+        </mxCell>
+        <mxCell id="package-6" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#DEEAF0;swimlaneFillColor=#FFFFFF;" value="Strategy Pattern (loanstrategy)" vertex="1">
+          <mxGeometry height="675" width="803" x="4367" y="2491" as="geometry" />
         </mxCell>
         <mxCell id="BorrowingStrategy" parent="package-6" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
-          <mxGeometry height="112" width="516" x="30.00" y="533.00" as="geometry" />
+          <mxGeometry height="112" width="516" x="30" y="533" as="geometry" />
         </mxCell>
         <mxCell id="BorrowingStrategy.name" parent="BorrowingStrategy" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DEEAF0;movable=0;" value="«interface»  BorrowingStrategy" vertex="1">
           <mxGeometry height="39" width="516" as="geometry" />
@@ -2417,704 +2438,676 @@
         <mxCell id="BorrowingStrategy.methods" parent="BorrowingStrategy" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+canBorrow(activeLoans : int, itemType : ItemType) : boolean&lt;br&gt;+getMaxLoans() : int&lt;br&gt;+getLoanDays() : int" vertex="1">
           <mxGeometry height="70" width="506" x="5" y="41" as="geometry" />
         </mxCell>
-        <mxCell id="RegularStrategy" value="" parent="package-6" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="606.50" y="62.00" width="167.00" height="40.00" />
+        <mxCell id="RegularStrategy" parent="package-6" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="40" width="167" x="606.5" y="62" as="geometry" />
         </mxCell>
-        <mxCell id="RegularStrategy.name" value="RegularStrategy" parent="RegularStrategy" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DEEAF0;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="167.00" height="39.00" />
+        <mxCell id="RegularStrategy.name" parent="RegularStrategy" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DEEAF0;movable=0;" value="RegularStrategy" vertex="1">
+          <mxGeometry height="39" width="167" as="geometry" />
         </mxCell>
-        <mxCell id="PremiumStrategy" value="" parent="package-6" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="363.50" y="62.00" width="167.00" height="40.00" />
+        <mxCell id="PremiumStrategy" parent="package-6" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="40" width="167" x="363.5" y="62" as="geometry" />
         </mxCell>
-        <mxCell id="PremiumStrategy.name" value="PremiumStrategy" parent="PremiumStrategy" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DEEAF0;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="167.00" height="39.00" />
+        <mxCell id="PremiumStrategy.name" parent="PremiumStrategy" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DEEAF0;movable=0;" value="PremiumStrategy" vertex="1">
+          <mxGeometry height="39" width="167" as="geometry" />
         </mxCell>
-        <mxCell id="TeachingAssistantStrategy" value="" parent="package-6" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="30.50" y="62.00" width="257.00" height="40.00" />
+        <mxCell id="TeachingAssistantStrategy" parent="package-6" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="40" width="257" x="30.5" y="62" as="geometry" />
         </mxCell>
-        <mxCell id="TeachingAssistantStrategy.name" value="TeachingAssistantStrategy" parent="TeachingAssistantStrategy" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DEEAF0;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="257.00" height="39.00" />
+        <mxCell id="TeachingAssistantStrategy.name" parent="TeachingAssistantStrategy" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#DEEAF0;movable=0;" value="TeachingAssistantStrategy" vertex="1">
+          <mxGeometry height="39" width="257" as="geometry" />
         </mxCell>
-        <mxCell id="ItemState" value="" parent="package-7" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="83.05" y="1634.00" width="507.90" height="152.00" />
+        <mxCell id="package-7" parent="1" style="swimlane;startSize=30;collapsible=0;rounded=0;align=left;spacingLeft=9;fontStyle=1;fontSize=15;fontColor=#203B4C;strokeColor=#758996;fillColor=#E3ECDD;swimlaneFillColor=#FFFFFF;" value="State Pattern (itemstate)" vertex="1">
+          <mxGeometry height="1816" width="621" x="1462" y="1370" as="geometry" />
         </mxCell>
-        <mxCell id="ItemState.name" value="«interface»  ItemState" parent="ItemState" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#E3ECDD;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="507.90" height="39.00" />
+        <mxCell id="ItemState" parent="package-7" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="152" width="507.9" x="83.05" y="1634" as="geometry" />
         </mxCell>
-        <mxCell id="ItemState.methodsLine" value="" parent="ItemState" vertex="1" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="40.00" width="507.90" height="1.00" />
+        <mxCell id="ItemState.name" parent="ItemState" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#E3ECDD;movable=0;" value="«interface»  ItemState" vertex="1">
+          <mxGeometry height="39" width="507.9" as="geometry" />
         </mxCell>
-        <mxCell id="ItemState.methods" value="+borrow(item : LibraryItem, member : Member) : void&lt;br&gt;+returnItem(item : LibraryItem, nextMember : Member) : void&lt;br&gt;+reserve(item : LibraryItem) : void&lt;br&gt;+cancelHold(item : LibraryItem, nextMember : Member) : void&lt;br&gt;+getStatus() : ItemStatus" parent="ItemState" vertex="1" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;">
-          <mxGeometry as="geometry" x="5.00" y="41.00" width="497.90" height="110.00" />
+        <mxCell id="ItemState.methodsLine" parent="ItemState" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="507.9" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="AvailableState" value="" parent="package-7" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="166.00" y="62.00" width="164.00" height="40.00" />
+        <mxCell id="ItemState.methods" parent="ItemState" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="+borrow(item : LibraryItem, member : Member) : void&lt;br&gt;+returnItem(item : LibraryItem, nextMember : Member) : void&lt;br&gt;+reserve(item : LibraryItem) : void&lt;br&gt;+cancelHold(item : LibraryItem, nextMember : Member) : void&lt;br&gt;+getStatus() : ItemStatus" vertex="1">
+          <mxGeometry height="110" width="497.9" x="5" y="41" as="geometry" />
         </mxCell>
-        <mxCell id="AvailableState.name" value="AvailableState" parent="AvailableState" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#E3ECDD;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="164.00" height="39.00" />
+        <mxCell id="AvailableState" parent="package-7" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="40" width="164" x="166" y="62" as="geometry" />
         </mxCell>
-        <mxCell id="BorrowedState" value="" parent="package-7" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="108.00" y="498.00" width="164.00" height="40.00" />
+        <mxCell id="AvailableState.name" parent="AvailableState" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#E3ECDD;movable=0;" value="AvailableState" vertex="1">
+          <mxGeometry height="39" width="164" as="geometry" />
         </mxCell>
-        <mxCell id="BorrowedState.name" value="BorrowedState" parent="BorrowedState" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#E3ECDD;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="164.00" height="39.00" />
+        <mxCell id="BorrowedState" parent="package-7" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="40" width="164" x="108" y="498" as="geometry" />
         </mxCell>
-        <mxCell id="ReservedState" value="" parent="package-7" vertex="1" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;">
-          <mxGeometry as="geometry" x="276.95" y="800.00" width="200.10" height="72.00" />
+        <mxCell id="BorrowedState.name" parent="BorrowedState" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#E3ECDD;movable=0;" value="BorrowedState" vertex="1">
+          <mxGeometry height="39" width="164" as="geometry" />
         </mxCell>
-        <mxCell id="ReservedState.name" value="ReservedState" parent="ReservedState" vertex="1" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#E3ECDD;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="0.00" width="200.10" height="39.00" />
+        <mxCell id="ReservedState" parent="package-7" style="rounded=0;container=1;collapsible=0;fillColor=#FFFFFF;strokeColor=#6C8191;" value="" vertex="1">
+          <mxGeometry height="72" width="200.1" x="276.95" y="800" as="geometry" />
         </mxCell>
-        <mxCell id="ReservedState.fieldsLine" value="" parent="ReservedState" vertex="1" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;">
-          <mxGeometry as="geometry" x="0.00" y="40.00" width="200.10" height="1.00" />
+        <mxCell id="ReservedState.name" parent="ReservedState" style="text;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#18394B;fillColor=#E3ECDD;movable=0;" value="ReservedState" vertex="1">
+          <mxGeometry height="39" width="200.1" as="geometry" />
         </mxCell>
-        <mxCell id="ReservedState.fields" value="-reservedFor : Member" parent="ReservedState" vertex="1" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;">
-          <mxGeometry as="geometry" x="5.00" y="41.00" width="190.10" height="30.00" />
+        <mxCell id="ReservedState.fieldsLine" parent="ReservedState" style="shape=line;strokeWidth=1.3;strokeColor=#617B8B;movable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="200.1" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="rel0" edge="1" parent="1" source="Main" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LibraryDataStore" value="creates and loads, loads saved library">
+        <mxCell id="ReservedState.fields" parent="ReservedState" style="text;html=1;whiteSpace=nowrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#223441;movable=0;" value="-reservedFor : Member" vertex="1">
+          <mxGeometry height="30" width="190.1" x="5" y="41" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" edge="1" parent="1" source="Main" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LibraryDataStore" value="creates with data directory">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3346.90" y="639.00" />
-              <mxPoint x="3582.10" y="797.50" />
+              <mxPoint x="3346.9" y="639" />
+              <mxPoint x="3582.1" y="797.5" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel1" edge="1" parent="1" source="LibraryController" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryView" value="updates">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="2618.00" y="345.20" />
-              <mxPoint x="2635.20" y="382.60" />
+              <mxPoint x="2618" y="345.2" />
+              <mxPoint x="2635.2" y="382.6" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel2" edge="1" parent="1" source="LibraryController" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="CommandInvoker" value="submits to">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="2310.50" y="307.30" />
-              <mxPoint x="2085.00" y="363.00" />
-              <mxPoint x="2005.10" y="439.70" />
+              <mxPoint x="2310.5" y="307.3" />
+              <mxPoint x="2085" y="363" />
+              <mxPoint x="2005.1" y="439.7" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel3" edge="1" parent="1" source="LibraryController" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="Command" value="creates concrete commands">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="2360.40" y="343.50" />
-              <mxPoint x="2244.00" y="399.00" />
-              <mxPoint x="2092.00" y="669.00" />
-              <mxPoint x="1740.00" y="859.20" />
+              <mxPoint x="2360.4" y="343.5" />
+              <mxPoint x="2244" y="399" />
+              <mxPoint x="2092" y="669" />
+              <mxPoint x="1740" y="859.2" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel4" edge="1" parent="1" source="LibraryController" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryFacade" value="queries">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="2012.80" y="284.40" />
-              <mxPoint x="470.00" y="399.00" />
-              <mxPoint x="405.27" y="597.30" />
+              <mxPoint x="2012.8" y="284.4" />
+              <mxPoint x="470" y="399" />
+              <mxPoint x="405.27" y="597.3" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel55" edge="1" parent="1" source="LibraryDataStore" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LibraryCatalog" value="loads and saves items">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3259.50" y="1139.50" />
-              <mxPoint x="2594.00" y="1310.00" />
-              <mxPoint x="2547.60" y="1335.50" />
+              <mxPoint x="3259.5" y="1139.5" />
+              <mxPoint x="2594" y="1310" />
+              <mxPoint x="2547.6" y="1335.5" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel56" edge="1" parent="1" source="LibraryDataStore" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="MemberRegistry" value="loads and saves members">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3398.50" y="1163.00" />
-              <mxPoint x="3016.00" y="1310.00" />
-              <mxPoint x="2969.40" y="1341.10" />
+              <mxPoint x="3398.5" y="1163" />
+              <mxPoint x="3016" y="1310" />
+              <mxPoint x="2969.4" y="1341.1" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel57" edge="1" parent="1" source="LibraryDataStore" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="CirculationService" value="creates and replays records">
+        <mxCell id="rel57" edge="1" parent="1" source="LibraryDataStore" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="CirculationService" value="replays saved events">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3690.80" y="1132.20" />
-              <mxPoint x="3584.10" y="1225.00" />
+              <mxPoint x="3690.8" y="1132.2" />
+              <mxPoint x="3584.1" y="1225" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel54" edge="1" parent="1" source="LibraryDataStore" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="CsvFile" value="reads and writes CSV">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3859.00" y="1161.50" />
-              <mxPoint x="3859.00" y="1314.30" />
+              <mxPoint x="3859" y="1161.5" />
+              <mxPoint x="3859" y="1314.3" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel58" edge="1" parent="1" source="LibraryDataStore" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LoadedLibrary" value="returns">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="4012.20" y="1151.70" />
-              <mxPoint x="4133.70" y="1283.00" />
+              <mxPoint x="4012.2" y="1151.7" />
+              <mxPoint x="4133.7" y="1283" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel60" edge="1" parent="1" source="LibraryDataStore" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="ActivityLog" value="creates">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="4445.40" y="1111.60" />
-              <mxPoint x="5073.00" y="1246.00" />
-              <mxPoint x="5110.90" y="1321.40" />
+              <mxPoint x="4445.4" y="1111.6" />
+              <mxPoint x="5073" y="1246" />
+              <mxPoint x="5110.9" y="1321.4" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel61" edge="1" parent="1" source="LibraryDataStore" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="MemberNotification" value="creates">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="4463.40" y="1108.30" />
-              <mxPoint x="5144.00" y="1246.00" />
-              <mxPoint x="5375.00" y="1310.00" />
-              <mxPoint x="5375.00" y="1594.00" />
-              <mxPoint x="5350.50" y="1613.70" />
+              <mxPoint x="4463.4" y="1108.3" />
+              <mxPoint x="5144" y="1246" />
+              <mxPoint x="5375" y="1310" />
+              <mxPoint x="5375" y="1594" />
+              <mxPoint x="5350.5" y="1613.7" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel59" edge="1" parent="1" source="LibraryDataStore" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LibraryEventPublisher" value="creates and wires subscribers">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="4205.00" y="1163.10" />
-              <mxPoint x="4492.00" y="1310.00" />
-              <mxPoint x="4630.30" y="1648.10" />
+              <mxPoint x="4205" y="1163.1" />
+              <mxPoint x="4492" y="1310" />
+              <mxPoint x="4630.3" y="1648.1" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel19" edge="1" parent="1" source="LibraryCatalog" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;startArrow=diamond;startFill=0;endArrow=none;" target="LibraryItem" value="catalogs  0..*">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="2530.40" y="1691.80" />
-              <mxPoint x="2798.00" y="2024.00" />
-              <mxPoint x="3145.00" y="2032.00" />
-              <mxPoint x="3231.00" y="2382.00" />
-              <mxPoint x="3556.00" y="2431.00" />
-              <mxPoint x="3567.50" y="2438.70" />
+              <mxPoint x="2530.4" y="1691.8" />
+              <mxPoint x="2798" y="2024" />
+              <mxPoint x="3145" y="2032" />
+              <mxPoint x="3231" y="2382" />
+              <mxPoint x="3556" y="2431" />
+              <mxPoint x="3567.5" y="2438.7" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel20" edge="1" parent="1" source="MemberRegistry" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;startArrow=diamond;startFill=0;endArrow=none;" target="Member" value="registers  0..*">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="2847.90" y="1716.60" />
-              <mxPoint x="2934.10" y="2247.00" />
+              <mxPoint x="2847.9" y="1716.6" />
+              <mxPoint x="2934.1" y="2247" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel63" edge="1" parent="1" source="CirculationService" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="CirculationRecord" value="journals and replays">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3493.00" y="1667.50" />
-              <mxPoint x="3561.20" y="1754.00" />
+              <mxPoint x="3493" y="1667.5" />
+              <mxPoint x="3561.2" y="1754" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel46" parent="1" edge="1" source="CirculationService" target="LibraryEventPublisher" value="publishes through" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;">
+        <mxCell id="rel46" edge="1" parent="1" source="CirculationService" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryEventPublisher" value="publishes through">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3617.30" y="1587.30" />
-              <mxPoint x="3632.00" y="1594.00" />
-              <mxPoint x="4340.00" y="1643.00" />
-              <mxPoint x="4441.00" y="1767.00" />
-              <mxPoint x="4490.70" y="1787.80" />
+              <mxPoint x="3617.3" y="1587.3" />
+              <mxPoint x="3632" y="1594" />
+              <mxPoint x="4340" y="1643" />
+              <mxPoint x="4441" y="1767" />
+              <mxPoint x="4490.7" y="1787.8" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel21" edge="1" parent="1" source="CirculationService" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;startArrow=diamond;startFill=1;endArrow=none;" target="Loan" value="creates and tracks  0..*">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3168.60" y="1696.10" />
-              <mxPoint x="3092.00" y="1816.00" />
-              <mxPoint x="3092.00" y="1984.00" />
-              <mxPoint x="3246.00" y="2032.00" />
-              <mxPoint x="3269.10" y="2056.20" />
+              <mxPoint x="3168.6" y="1696.1" />
+              <mxPoint x="3092" y="1816" />
+              <mxPoint x="3092" y="1984" />
+              <mxPoint x="3246" y="2032" />
+              <mxPoint x="3269.1" y="2056.2" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel22" edge="1" parent="1" source="CirculationService" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;startArrow=diamond;startFill=1;endArrow=none;" target="Reservation" value="creates and queues  0..*">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3347.10" y="1751.60" />
-              <mxPoint x="3365.00" y="1984.00" />
-              <mxPoint x="3486.00" y="2024.00" />
-              <mxPoint x="3557.00" y="2032.00" />
-              <mxPoint x="3586.90" y="2067.40" />
+              <mxPoint x="3347.1" y="1751.6" />
+              <mxPoint x="3365" y="1984" />
+              <mxPoint x="3486" y="2024" />
+              <mxPoint x="3557" y="2032" />
+              <mxPoint x="3586.9" y="2067.4" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel45" parent="1" edge="1" source="CirculationService" target="LibraryEvent" value="creates" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;">
+        <mxCell id="rel45" edge="1" parent="1" source="CirculationService" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LibraryEvent" value="creates">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3128.30" y="1622.10" />
-              <mxPoint x="3104.00" y="1643.00" />
-              <mxPoint x="3073.00" y="1816.00" />
-              <mxPoint x="3073.00" y="1984.00" />
-              <mxPoint x="3125.00" y="2318.00" />
-              <mxPoint x="3161.00" y="2382.00" />
-              <mxPoint x="3239.00" y="2431.00" />
-              <mxPoint x="3260.20" y="2449.90" />
+              <mxPoint x="3128.3" y="1622.1" />
+              <mxPoint x="3104" y="1643" />
+              <mxPoint x="3073" y="1816" />
+              <mxPoint x="3073" y="1984" />
+              <mxPoint x="3125" y="2318" />
+              <mxPoint x="3161" y="2382" />
+              <mxPoint x="3239" y="2431" />
+              <mxPoint x="3260.2" y="2449.9" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel23" edge="1" parent="1" source="CirculationService" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="BorrowingStrategy" value="checks eligibility and duration">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3617.30" y="1587.30" />
-              <mxPoint x="3632.00" y="1594.00" />
-              <mxPoint x="4118.00" y="1643.00" />
-              <mxPoint x="4282.00" y="1887.00" />
-              <mxPoint x="4282.00" y="2375.50" />
-              <mxPoint x="4360.00" y="2715.00" />
-              <mxPoint x="4519.30" y="2911.52" />
+              <mxPoint x="3617.3" y="1587.3" />
+              <mxPoint x="3632" y="1594" />
+              <mxPoint x="4118" y="1643" />
+              <mxPoint x="4282" y="1887" />
+              <mxPoint x="4282" y="2375.5" />
+              <mxPoint x="4360" y="2715" />
+              <mxPoint x="4519.3" y="2911.52" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel62" edge="1" parent="1" source="CsvFile" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="RowConsumer" value="passes validated rows">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3904.10" y="1581.70" />
-              <mxPoint x="3966.10" y="1758.90" />
+              <mxPoint x="3904.1" y="1581.7" />
+              <mxPoint x="3966.1" y="1758.9" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel65" edge="1" parent="1" source="CirculationRecord" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="Loan" value="copies loan ID and dates">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3546.10" y="1982.40" />
-              <mxPoint x="3512.00" y="2009.00" />
-              <mxPoint x="3493.80" y="2044.20" />
+              <mxPoint x="3546.1" y="1982.4" />
+              <mxPoint x="3512" y="2009" />
+              <mxPoint x="3493.8" y="2044.2" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel66" edge="1" parent="1" source="CirculationRecord" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="Reservation" value="copies reservation ID">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3678.70" y="1997.30" />
-              <mxPoint x="3685.40" y="2054.80" />
+              <mxPoint x="3678.7" y="1997.3" />
+              <mxPoint x="3685.4" y="2054.8" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel64" edge="1" parent="1" source="CirculationRecord" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryEvent" value="stores original event">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3517.80" y="1969.90" />
-              <mxPoint x="3492.00" y="1984.00" />
-              <mxPoint x="3144.00" y="2032.00" />
-              <mxPoint x="3144.00" y="2318.00" />
-              <mxPoint x="3192.00" y="2382.00" />
-              <mxPoint x="3241.10" y="2427.50" />
+              <mxPoint x="3517.8" y="1969.9" />
+              <mxPoint x="3492" y="1984" />
+              <mxPoint x="3144" y="2032" />
+              <mxPoint x="3144" y="2318" />
+              <mxPoint x="3192" y="2382" />
+              <mxPoint x="3241.1" y="2427.5" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel5" edge="1" parent="1" source="CommandInvoker" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="Command" value="executes">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1805.00" y="651.00" />
-              <mxPoint x="1625.80" y="852.60" />
+              <mxPoint x="1805" y="651" />
+              <mxPoint x="1625.8" y="852.6" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel6" edge="1" parent="1" source="BorrowItemCommand" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;" target="Command" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1554.00" y="698.90" />
-              <mxPoint x="1528.50" y="860.40" />
+              <mxPoint x="1554" y="698.9" />
+              <mxPoint x="1528.5" y="860.4" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel7" edge="1" parent="1" source="BorrowItemCommand" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryFacade" value="calls">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1468.00" y="637.60" />
-              <mxPoint x="1434.00" y="669.00" />
-              <mxPoint x="944.00" y="703.00" />
-              <mxPoint x="515.00" y="711.00" />
-              <mxPoint x="495.74" y="733.30" />
+              <mxPoint x="1468" y="637.6" />
+              <mxPoint x="1434" y="669" />
+              <mxPoint x="944" y="703" />
+              <mxPoint x="515" y="711" />
+              <mxPoint x="495.74" y="733.3" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel8" edge="1" parent="1" source="ReturnItemCommand" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;" target="Command" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1363.20" y="687.10" />
-              <mxPoint x="1447.40" y="858.60" />
+              <mxPoint x="1363.2" y="687.1" />
+              <mxPoint x="1447.4" y="858.6" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel9" edge="1" parent="1" source="ReturnItemCommand" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryFacade" value="calls">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1183.20" y="630.90" />
-              <mxPoint x="1142.00" y="669.00" />
-              <mxPoint x="901.00" y="688.00" />
-              <mxPoint x="749.00" y="703.00" />
-              <mxPoint x="515.00" y="711.00" />
-              <mxPoint x="495.74" y="733.30" />
+              <mxPoint x="1183.2" y="630.9" />
+              <mxPoint x="1142" y="669" />
+              <mxPoint x="901" y="688" />
+              <mxPoint x="749" y="703" />
+              <mxPoint x="515" y="711" />
+              <mxPoint x="495.74" y="733.3" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel10" edge="1" parent="1" source="ReserveItemCommand" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;" target="Command" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1108.00" y="637.60" />
-              <mxPoint x="1142.00" y="669.00" />
-              <mxPoint x="1360.20" y="856.30" />
+              <mxPoint x="1108" y="637.6" />
+              <mxPoint x="1142" y="669" />
+              <mxPoint x="1360.2" y="856.3" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel11" edge="1" parent="1" source="ReserveItemCommand" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryFacade" value="calls">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="883.98" y="637.60" />
-              <mxPoint x="850.00" y="669.00" />
-              <mxPoint x="584.00" y="703.00" />
-              <mxPoint x="515.00" y="711.00" />
-              <mxPoint x="495.74" y="733.30" />
+              <mxPoint x="883.98" y="637.6" />
+              <mxPoint x="850" y="669" />
+              <mxPoint x="584" y="703" />
+              <mxPoint x="515" y="711" />
+              <mxPoint x="495.74" y="733.3" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel12" edge="1" parent="1" source="CancelReservationCommand" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;" target="Command" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="804.28" y="630.90" />
-              <mxPoint x="850.00" y="669.00" />
-              <mxPoint x="1061.00" y="688.00" />
-              <mxPoint x="1324.40" y="862.00" />
+              <mxPoint x="804.28" y="630.9" />
+              <mxPoint x="850" y="669" />
+              <mxPoint x="1061" y="688" />
+              <mxPoint x="1324.4" y="862" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel13" edge="1" parent="1" source="CancelReservationCommand" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryFacade" value="calls">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="578.01" y="646.50" />
-              <mxPoint x="515.00" y="711.00" />
-              <mxPoint x="495.74" y="733.30" />
+              <mxPoint x="578.01" y="646.5" />
+              <mxPoint x="515" y="711" />
+              <mxPoint x="495.74" y="733.3" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel14" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryCatalog" value="searches">
+        <mxCell id="rel52" edge="1" parent="1" source="ActivityLog" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;" target="LibraryObserver" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="503.71" y="1215.50" />
-              <mxPoint x="515.00" y="1227.00" />
-              <mxPoint x="2102.00" y="1310.00" />
-              <mxPoint x="2144.40" y="1335.30" />
+              <mxPoint x="4996" y="1569.7" />
+              <mxPoint x="4883" y="1643" />
+              <mxPoint x="4883" y="1767" />
+              <mxPoint x="4972" y="1816" />
+              <mxPoint x="4972" y="1984" />
+              <mxPoint x="4955.9" y="2095.4" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel15" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="MemberRegistry" value="looks up">
+        <mxCell id="rel53" edge="1" parent="1" source="ActivityLog" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;startArrow=diamond;startFill=1;endArrow=none;" target="AppendOnlyEntries" value="appends entries">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="503.71" y="1215.50" />
-              <mxPoint x="515.00" y="1227.00" />
-              <mxPoint x="1194.00" y="1246.00" />
-              <mxPoint x="2594.00" y="1310.00" />
-              <mxPoint x="2640.60" y="1341.10" />
+              <mxPoint x="5007.7" y="1569.7" />
+              <mxPoint x="4902" y="1643" />
+              <mxPoint x="4902" y="1767" />
+              <mxPoint x="4993.4" y="1800.9" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel16" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="CirculationService" value="delegates to">
+        <mxCell id="rel51" edge="1" parent="1" source="MemberNotification" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;" target="LibraryObserver" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="503.71" y="1215.50" />
-              <mxPoint x="515.00" y="1227.00" />
-              <mxPoint x="1567.00" y="1246.00" />
-              <mxPoint x="3016.00" y="1310.00" />
-              <mxPoint x="3026.90" y="1315.00" />
+              <mxPoint x="5365.3" y="1792.4" />
+              <mxPoint x="5400" y="1816" />
+              <mxPoint x="5400" y="1984" />
+              <mxPoint x="5291" y="2032" />
+              <mxPoint x="5123.8" y="2114.4" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel17" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="ActivityLog" value="reads">
+        <mxCell id="rel50" edge="1" parent="1" source="MemberNotification" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LibraryEventType" value="filters failures">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="503.71" y="1215.50" />
-              <mxPoint x="515.00" y="1227.00" />
-              <mxPoint x="4947.00" y="1246.00" />
-              <mxPoint x="5033.30" y="1323.30" />
+              <mxPoint x="5381" y="1792.4" />
+              <mxPoint x="5420" y="1816" />
+              <mxPoint x="5420" y="1984" />
+              <mxPoint x="5139" y="2318" />
+              <mxPoint x="4348" y="2431" />
+              <mxPoint x="3978" y="2715" />
+              <mxPoint x="3757" y="2828" />
+              <mxPoint x="3695" y="2872.25" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel18" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="MemberNotification" value="reads">
+        <mxCell id="rel48" edge="1" parent="1" source="LibraryEventPublisher" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;startArrow=diamond;startFill=0;endArrow=none;" target="LibraryObserver" value="dispatches to  0..*">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="503.71" y="1215.50" />
-              <mxPoint x="515.00" y="1227.00" />
-              <mxPoint x="4503.00" y="1246.00" />
-              <mxPoint x="4804.00" y="1310.00" />
-              <mxPoint x="4977.00" y="1594.00" />
-              <mxPoint x="5027.20" y="1615.10" />
+              <mxPoint x="4817.3" y="2022" />
+              <mxPoint x="4875.8" y="2109.3" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel52" parent="1" edge="1" source="ActivityLog" target="LibraryObserver" value="" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;">
+        <mxCell id="rel49" edge="1" parent="1" source="LibraryObserver" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="LibraryEvent" value="receives">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="4996.00" y="1569.70" />
-              <mxPoint x="4883.00" y="1643.00" />
-              <mxPoint x="4883.00" y="1767.00" />
-              <mxPoint x="4972.00" y="1816.00" />
-              <mxPoint x="4972.00" y="1984.00" />
-              <mxPoint x="4955.90" y="2095.40" />
+              <mxPoint x="4658.1" y="2274.6" />
+              <mxPoint x="4477" y="2318" />
+              <mxPoint x="3556" y="2431" />
+              <mxPoint x="3534.7" y="2449.9" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel53" parent="1" edge="1" source="ActivityLog" target="AppendOnlyEntries" value="appends entries" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;startArrow=diamond;startFill=1;endArrow=none;">
+        <mxCell id="rel28" edge="1" parent="1" source="LibraryItem" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="ItemType" value="category">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="5007.70" y="1569.70" />
-              <mxPoint x="4902.00" y="1643.00" />
-              <mxPoint x="4902.00" y="1767.00" />
-              <mxPoint x="4993.40" y="1800.90" />
+              <mxPoint x="3773" y="2750.77" />
+              <mxPoint x="3774" y="2779" />
+              <mxPoint x="3800.2" y="3276.02" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel51" parent="1" edge="1" source="MemberNotification" target="LibraryObserver" value="" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;">
+        <mxCell id="rel29" edge="1" parent="1" source="LibraryItem" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;startArrow=diamond;startFill=1;endArrow=none;" target="ItemState" value="delegates transitions  1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="5365.30" y="1792.40" />
-              <mxPoint x="5400.00" y="1816.00" />
-              <mxPoint x="5400.00" y="1984.00" />
-              <mxPoint x="5291.00" y="2032.00" />
-              <mxPoint x="5123.80" y="2114.40" />
+              <mxPoint x="3571.3" y="2704.76" />
+              <mxPoint x="3556" y="2715" />
+              <mxPoint x="2724" y="2828" />
+              <mxPoint x="2336.4" y="2933.19" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel50" parent="1" edge="1" source="MemberNotification" target="LibraryEventType" value="filters failures" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;">
+        <mxCell id="rel30" edge="1" parent="1" source="Member" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="BorrowingStrategy" value="borrowing policy  0..1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="5381.00" y="1792.40" />
-              <mxPoint x="5420.00" y="1816.00" />
-              <mxPoint x="5420.00" y="1984.00" />
-              <mxPoint x="5139.00" y="2318.00" />
-              <mxPoint x="4348.00" y="2431.00" />
-              <mxPoint x="3978.00" y="2715.00" />
-              <mxPoint x="3757.00" y="2828.00" />
-              <mxPoint x="3695.00" y="2872.25" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="rel48" parent="1" edge="1" source="LibraryEventPublisher" target="LibraryObserver" value="dispatches to  0..*" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;startArrow=diamond;startFill=0;endArrow=none;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="4817.30" y="2022.00" />
-              <mxPoint x="4875.80" y="2109.30" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="rel49" parent="1" edge="1" source="LibraryObserver" target="LibraryEvent" value="receives" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="4658.10" y="2274.60" />
-              <mxPoint x="4477.00" y="2318.00" />
-              <mxPoint x="3556.00" y="2431.00" />
-              <mxPoint x="3534.70" y="2449.90" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="rel28" parent="1" edge="1" source="LibraryItem" target="ItemType" value="category" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="3773.00" y="2750.77" />
-              <mxPoint x="3774.00" y="2779.00" />
-              <mxPoint x="3800.20" y="3276.02" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="rel29" parent="1" edge="1" source="LibraryItem" target="ItemState" value="delegates transitions  1" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;startArrow=diamond;startFill=1;endArrow=none;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="3571.30" y="2704.76" />
-              <mxPoint x="3556.00" y="2715.00" />
-              <mxPoint x="2724.00" y="2828.00" />
-              <mxPoint x="2336.40" y="2933.19" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="rel30" parent="1" edge="1" source="Member" target="BorrowingStrategy" value="borrowing policy  0..1" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="3198.40" y="2692.29" />
-              <mxPoint x="3239.00" y="2715.00" />
-              <mxPoint x="3600.00" y="2764.00" />
-              <mxPoint x="3989.00" y="2828.00" />
-              <mxPoint x="4302.40" y="2946.13" />
+              <mxPoint x="3198.4" y="2692.29" />
+              <mxPoint x="3239" y="2715" />
+              <mxPoint x="3600" y="2764" />
+              <mxPoint x="3989" y="2828" />
+              <mxPoint x="4302.4" y="2946.13" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel24" edge="1" parent="1" source="Loan" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryItem" value="borrowed item  1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3547.80" y="2343.80" />
-              <mxPoint x="3571.00" y="2367.00" />
-              <mxPoint x="3594.30" y="2391.40" />
+              <mxPoint x="3547.8" y="2343.8" />
+              <mxPoint x="3571" y="2367" />
+              <mxPoint x="3594.3" y="2391.4" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel25" edge="1" parent="1" source="Loan" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="Member" value="borrower  1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3241.00" y="2353.30" />
-              <mxPoint x="3163.40" y="2420.10" />
+              <mxPoint x="3241" y="2353.3" />
+              <mxPoint x="3163.4" y="2420.1" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel26" edge="1" parent="1" source="Reservation" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryItem" value="requested item  1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3743.50" y="2334.10" />
-              <mxPoint x="3754.00" y="2367.00" />
-              <mxPoint x="3755.50" y="2390.00" />
+              <mxPoint x="3743.5" y="2334.1" />
+              <mxPoint x="3754" y="2367" />
+              <mxPoint x="3755.5" y="2390" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel27" edge="1" parent="1" source="Reservation" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="Member" value="waiting member  1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3573.30" y="2305.60" />
-              <mxPoint x="3557.00" y="2318.00" />
-              <mxPoint x="3239.00" y="2431.00" />
-              <mxPoint x="3203.20" y="2451.00" />
+              <mxPoint x="3573.3" y="2305.6" />
+              <mxPoint x="3557" y="2318" />
+              <mxPoint x="3239" y="2431" />
+              <mxPoint x="3203.2" y="2451" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel47" parent="1" edge="1" source="LibraryEvent" target="LibraryEventType" value="generates message from type" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;">
+        <mxCell id="rel47" edge="1" parent="1" source="LibraryEvent" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="LibraryEventType" value="generates message from type">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="3399.10" y="2708.49" />
-              <mxPoint x="3400.00" y="2762.72" />
+              <mxPoint x="3399.1" y="2708.49" />
+              <mxPoint x="3400" y="2762.72" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel41" parent="1" edge="1" source="BorrowingStrategy" target="ItemType" value="checks category" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;">
+        <mxCell id="rel41" edge="1" parent="1" source="BorrowingStrategy" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="ItemType" value="checks category">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="4375.60" y="3219.87" />
-              <mxPoint x="4059.00" y="3377.21" />
+              <mxPoint x="4375.6" y="3219.87" />
+              <mxPoint x="4059" y="3377.21" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel42" parent="1" edge="1" source="RegularStrategy" target="BorrowingStrategy" value="" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;">
+        <mxCell id="rel42" edge="1" parent="1" source="RegularStrategy" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;" target="BorrowingStrategy" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="4986.70" y="2662.33" />
-              <mxPoint x="4796.90" y="2900.78" />
+              <mxPoint x="4986.7" y="2662.33" />
+              <mxPoint x="4796.9" y="2900.78" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel43" parent="1" edge="1" source="PremiumStrategy" target="BorrowingStrategy" value="" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;">
+        <mxCell id="rel43" edge="1" parent="1" source="PremiumStrategy" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;" target="BorrowingStrategy" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="4786.30" y="2661.98" />
-              <mxPoint x="4711.90" y="2898.40" />
+              <mxPoint x="4786.3" y="2661.98" />
+              <mxPoint x="4711.9" y="2898.4" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel44" parent="1" edge="1" source="TeachingAssistantStrategy" target="BorrowingStrategy" value="" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;">
+        <mxCell id="rel44" edge="1" parent="1" source="TeachingAssistantStrategy" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;" target="BorrowingStrategy" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="4548.50" y="2661.98" />
-              <mxPoint x="4608.90" y="2898.40" />
+              <mxPoint x="4548.5" y="2661.98" />
+              <mxPoint x="4608.9" y="2898.4" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel31" parent="1" edge="1" source="ItemState" target="ItemStatus" value="reports status" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;">
+        <mxCell id="rel31" edge="1" parent="1" source="ItemState" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="ItemStatus" value="reports status">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="2216.40" y="3246.61" />
-              <mxPoint x="2591.10" y="3395.28" />
+              <mxPoint x="2216.4" y="3246.61" />
+              <mxPoint x="2591.1" y="3395.28" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel32" parent="1" edge="1" source="AvailableState" target="ItemState" value="" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;">
+        <mxCell id="rel32" edge="1" parent="1" source="AvailableState" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;" target="ItemState" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1648.80" y="1520.60" />
-              <mxPoint x="1538.00" y="1643.00" />
-              <mxPoint x="1493.00" y="1887.00" />
-              <mxPoint x="1493.00" y="2574.00" />
-              <mxPoint x="1661.20" y="2851.52" />
+              <mxPoint x="1648.8" y="1520.6" />
+              <mxPoint x="1538" y="1643" />
+              <mxPoint x="1493" y="1887" />
+              <mxPoint x="1493" y="2574" />
+              <mxPoint x="1661.2" y="2851.52" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel33" parent="1" edge="1" source="AvailableState" target="BorrowedState" value="creates on borrow" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;">
+        <mxCell id="rel33" edge="1" parent="1" source="AvailableState" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="BorrowedState" value="creates on borrow">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1729.90" y="1520.60" />
-              <mxPoint x="1766.00" y="1643.00" />
-              <mxPoint x="1766.00" y="1767.00" />
-              <mxPoint x="1710.90" y="1825.00" />
+              <mxPoint x="1729.9" y="1520.6" />
+              <mxPoint x="1766" y="1643" />
+              <mxPoint x="1766" y="1767" />
+              <mxPoint x="1710.9" y="1825" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel34" parent="1" edge="1" source="BorrowedState" target="ItemState" value="" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;">
+        <mxCell id="rel34" edge="1" parent="1" source="BorrowedState" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;" target="ItemState" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1635.70" y="1941.90" />
-              <mxPoint x="1615.00" y="2009.00" />
-              <mxPoint x="1615.00" y="2024.00" />
-              <mxPoint x="1740.40" y="2742.88" />
+              <mxPoint x="1635.7" y="1941.9" />
+              <mxPoint x="1615" y="2009" />
+              <mxPoint x="1615" y="2024" />
+              <mxPoint x="1740.4" y="2742.88" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel35" parent="1" edge="1" source="BorrowedState" target="AvailableState" value="creates on return without queue" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;">
+        <mxCell id="rel35" edge="1" parent="1" source="BorrowedState" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="AvailableState" value="creates on return without queue">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1610.20" y="1834.10" />
-              <mxPoint x="1557.00" y="1767.00" />
-              <mxPoint x="1557.00" y="1643.00" />
-              <mxPoint x="1645.80" y="1532.70" />
+              <mxPoint x="1610.2" y="1834.1" />
+              <mxPoint x="1557" y="1767" />
+              <mxPoint x="1557" y="1643" />
+              <mxPoint x="1645.8" y="1532.7" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel36" parent="1" edge="1" source="BorrowedState" target="ReservedState" value="creates on return with queue" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;">
+        <mxCell id="rel36" edge="1" parent="1" source="BorrowedState" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="ReservedState" value="creates on return with queue">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1699.10" y="1941.90" />
-              <mxPoint x="1759.00" y="2009.00" />
-              <mxPoint x="1797.30" y="2102.80" />
+              <mxPoint x="1699.1" y="1941.9" />
+              <mxPoint x="1759" y="2009" />
+              <mxPoint x="1797.3" y="2102.8" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel37" parent="1" edge="1" source="ReservedState" target="Member" value="held for  1" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;">
+        <mxCell id="rel37" edge="1" parent="1" source="ReservedState" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;" target="Member" value="held for  1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="2122.10" y="2297.00" />
-              <mxPoint x="2514.60" y="2421.80" />
+              <mxPoint x="2122.1" y="2297" />
+              <mxPoint x="2514.6" y="2421.8" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel38" parent="1" edge="1" source="ReservedState" target="ItemState" value="" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;">
+        <mxCell id="rel38" edge="1" parent="1" source="ReservedState" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=block;endFill=0;dashed=1;" target="ItemState" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1831.50" y="2369.50" />
-              <mxPoint x="1811.50" y="2807.41" />
+              <mxPoint x="1831.5" y="2369.5" />
+              <mxPoint x="1811.5" y="2807.41" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel39" parent="1" edge="1" source="ReservedState" target="AvailableState" value="creates on final cancellation" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;">
+        <mxCell id="rel39" edge="1" parent="1" source="ReservedState" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="AvailableState" value="creates on final cancellation">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1895.40" y="2117.00" />
-              <mxPoint x="1955.00" y="2024.00" />
-              <mxPoint x="1955.00" y="2009.00" />
-              <mxPoint x="1905.00" y="1984.00" />
-              <mxPoint x="1894.00" y="1643.00" />
-              <mxPoint x="1786.30" y="1531.80" />
+              <mxPoint x="1895.4" y="2117" />
+              <mxPoint x="1955" y="2024" />
+              <mxPoint x="1955" y="2009" />
+              <mxPoint x="1905" y="1984" />
+              <mxPoint x="1894" y="1643" />
+              <mxPoint x="1786.3" y="1531.8" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel40" parent="1" edge="1" source="ReservedState" target="BorrowedState" value="creates on pickup" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;">
+        <mxCell id="rel40" edge="1" parent="1" source="ReservedState" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;" target="BorrowedState" value="creates on pickup">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1739.30" y="2117.00" />
-              <mxPoint x="1634.00" y="2024.00" />
-              <mxPoint x="1634.00" y="2009.00" />
-              <mxPoint x="1642.30" y="1953.90" />
+              <mxPoint x="1739.3" y="2117" />
+              <mxPoint x="1634" y="2024" />
+              <mxPoint x="1634" y="2009" />
+              <mxPoint x="1642.3" y="1953.9" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="main-creates-facade" edge="1" parent="1" source="Main" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="LibraryFacade" value="creates facade with data store">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3191" y="160" />
+              <mxPoint x="279" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="facade-loads-data-store" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;dashed=1;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="LibraryDataStore" value="calls load() to replay events">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2190" y="1040" />
+              <mxPoint x="2190" y="1040" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="facade-uses-loaded-library" edge="1" parent="1" source="LibraryFacade" style="rounded=1;strokeColor=#4F697A;fontColor=#304E62;labelBackgroundColor=#FFFFFF;fontSize=13;endArrow=open;edgeStyle=orthogonalEdgeStyle;" target="LoadedLibrary" value="uses restored components">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="4289.1" y="1130" />
             </Array>
           </mxGeometry>
         </mxCell>
