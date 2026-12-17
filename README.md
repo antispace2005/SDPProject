@@ -65,3 +65,7 @@ Enter each menu option and each input on a separate line. Keep the loan ID print
 - **Observer** delivers circulation events to the activity log and member notifications.
 
 [Editable UML diagram](docs/library-system.drawio)
+
+[UML diagram PDF](docs/library-system.pdf)
+
+[Project report PDF](docs/project-report.pdf)
