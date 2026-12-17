@@ -2,7 +2,6 @@
 
 ## Team
 
-**Team ID** ____________________
 
 | Slot | Name | Student ID |
 | --- | --- | --- |
@@ -69,6 +68,5 @@ Enter each value on a separate line, in the order listed. The system generates l
 - **State** controls item transitions among available, borrowed, and reserved.
 - **Strategy** sets loan limits and durations for regular, premium, and teaching assistant members.
 - **Observer** delivers circulation events to the activity log and member notifications.
-- **Event sourcing** rebuilds circulation state by replaying the CSV event history after loading the catalog and member snapshots.
 
 [Editable UML diagram](docs/library-system.drawio)
